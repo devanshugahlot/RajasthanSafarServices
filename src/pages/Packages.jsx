@@ -3,17 +3,19 @@ import PageBanner from '../components/PageBanner';
 import PackageCard from '../components/PackageCard';
 import packagesData from '../data/packages.json';
 import { useEnquiry } from '../context/EnquiryContext';
-
-const filters = [
-  { id: 'all', label: 'All Packages' },
-  { id: '1-5', label: '1 – 5 Days' },
-  { id: '6-10', label: '6 – 10 Days' },
-  { id: '10+', label: '10+ Days' },
-];
+import { useLanguage } from '../context/LanguageContext';
 
 export default function Packages() {
   const [activeFilter, setActiveFilter] = useState('all');
   const { openEnquiry } = useEnquiry();
+  const { t } = useLanguage();
+
+  const filters = [
+    { id: 'all', label: t('packagesPage.filters.all') },
+    { id: '1-5', label: t('packagesPage.filters.1-5') },
+    { id: '6-10', label: t('packagesPage.filters.6-10') },
+    { id: '10+', label: t('packagesPage.filters.10+') },
+  ];
 
   const filtered =
     activeFilter === 'all'
@@ -23,18 +25,17 @@ export default function Packages() {
   return (
     <div className="bg-blockprint min-h-screen">
       <PageBanner
-        eyebrow="Handcrafted Journeys"
-        title="Rajasthan Tour Packages"
-        subtitle="Flexible private itineraries across forts, lakes, desert camps and wildlife reserves—every trip is tailored around your schedule."
+        eyebrow={t('packagesPage.eyebrow')}
+        title={t('packagesPage.title')}
+        subtitle={t('packagesPage.subtitle')}
         image="/images/jaisalmer-fort.jpg"
       />
 
       <section className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 sm:py-20 lg:px-10 3xl:max-w-[1680px]">
-        {/* Duration Filters */}
         <div
           className="mb-10 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3"
           role="tablist"
-          aria-label="Filter tour packages by duration"
+          aria-label={t('packagesPage.title')}
         >
           {filters.map((f) => {
             const active = activeFilter === f.id;
@@ -57,7 +58,6 @@ export default function Packages() {
           })}
         </div>
 
-        {/* Packages Grid */}
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
           {filtered.map((pkg, idx) => (
             <PackageCard key={pkg.id} pkg={pkg} index={idx} />
@@ -66,24 +66,23 @@ export default function Packages() {
 
         {filtered.length === 0 && (
           <p className="py-16 text-center text-sm text-sandstone-dark/75">
-            No packages match this duration right now.
+            {t('packagesPage.empty')}
           </p>
         )}
 
-        {/* Custom Itinerary Callout */}
         <div className="mt-16 rounded-3xl rajput-border bg-royal-pattern p-8 text-center text-sandstone shadow-royal sm:p-12">
           <h2 className="font-serif text-2xl font-bold text-gold-light sm:text-3xl">
-            Want a Different Combination of Cities?
+            {t('packagesPage.customTitle')}
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-sm text-sandstone-warm/85">
-            Combine Ranthambore with Udaipur, add Mount Abu or upgrade every night to heritage palace hotels. We design your custom route within 24 hours.
+            {t('packagesPage.customBody')}
           </p>
           <button
             type="button"
-            onClick={() => openEnquiry({ destination: 'Custom Rajasthan Route' })}
+            onClick={() => openEnquiry({ destination: t('hero.fullTour') })}
             className="mt-6 rounded-full bg-saffron px-8 py-3 text-xs font-semibold uppercase tracking-widest text-white shadow-gold transition hover:bg-saffron-light"
           >
-            Request Custom Itinerary
+            {t('packagesPage.customCta')}
           </button>
         </div>
       </section>

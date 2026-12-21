@@ -19,6 +19,43 @@ export const siteConfig = {
   // Keep false to display "Price on Request" / "Get Best Quote" CTAs instead.
   showPrices: false,
 
+  // ---- LOGO OVERRIDE FLAG ----
+  // Set to true and drop public/images/logo-custom.png to replace the inline SVG logo.
+  useCustomLogo: false,
+
+  // ---- FOUNDER SECTION CONFIG ----
+  founder: {
+    name: 'Ankush Kumar',
+    role: 'Founder & Tour Operator',
+    roleHi: 'संस्थापक एवं टूर ऑपरेटर',
+    photo: '/images/founder-arch.webp',
+    photoFallback: '/images/founder-arch.jpg',
+    photoCircle: '/images/founder-circle.webp',
+    photoCircleFallback: '/images/founder-circle.jpg',
+    avatar: '/images/founder-avatar.webp',
+    avatarFallback: '/images/founder-avatar.jpg',
+    alt: 'Ankush Kumar, Founder of Rajasthan Safar Services',
+    bio: 'Born and raised in Rajasthan, I started Rajasthan Safar Services out of a genuine love for sharing the warmth, heritage and hidden beauty of my homeland. I personally review every itinerary for comfort, safety and cultural depth so every guest travels like family—not just a tourist.',
+    bioHi: 'राजस्थान की धरती में पले-बढ़े होने के कारण मैंने अपने राज्य की असल मेहमाननवाज़ी, विरासत और अनदेखी खूबसूरती को मेहमानों तक पहुँचाने के लिए Rajasthan Safar Services की शुरुआत की। मैं खुद हर यात्रा कार्यक्रम की आराम, सुरक्षा और सांस्कृतिक अनुभव के लिए जाँच करता हूँ, ताकि हर यात्री सिर्फ़ सैलानी नहीं बल्कि परिवार की तरह घूमे।',
+    stats: [
+      { value: 'XX+', label: 'Years Experience', labelHi: 'वर्षों का अनुभव' },
+      { value: 'XX+', label: 'Happy Travellers', labelHi: 'संतुष्ट यात्री' },
+      { value: 'XX+', label: 'Tours Completed', labelHi: 'सफल यात्राएँ' },
+    ],
+  },
+
+  // ---- WHATSAPP CHAT POPUP ----
+  chatPopup: {
+    greetingEn:
+      "Planning a Trip? Hi, I'm Ankush Kumar. I'll help you plan a safe, authentic and personalised Rajasthan tour experience.",
+    greetingHi:
+      'क्या आप यात्रा की योजना बना रहे हैं? नमस्ते, मैं Ankush Kumar हूँ। मैं आपकी एक सुरक्षित, प्रामाणिक और मनचाही राजस्थान यात्रा की योजना बनाने में मदद करूँगा।',
+    prefillEn:
+      "Hi Ankush, I'm planning a Rajasthan trip and would like some help.",
+    prefillHi:
+      'नमस्ते अंकुश जी, मैं राजस्थान की यात्रा की योजना बना रहा/रही हूँ और मुझे थोड़ी सहायता चाहिए।',
+  },
+
   // ---- CONTACT PLACEHOLDERS (UPDATE BEFORE LAUNCH) ----
   phoneDisplay: '+91 XXXXX XXXXX',
   phoneHref: 'tel:+91XXXXXXXXXX',

@@ -6,6 +6,7 @@ import Footer from './components/Footer';
 import FloatingActions from './components/FloatingActions';
 import EnquiryModal from './components/EnquiryModal';
 import { EnquiryProvider } from './context/EnquiryContext';
+import { LanguageProvider } from './context/LanguageContext';
 
 const Home = lazy(() => import('./pages/Home'));
 const Packages = lazy(() => import('./pages/Packages'));
@@ -67,20 +68,22 @@ function AnimatedRoutes() {
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <EnquiryProvider>
-        <BrowserRouter>
-          <ScrollToTop />
-          <div className="flex min-h-screen flex-col">
-            <Header />
-            <div className="flex-1">
-              <AnimatedRoutes />
+      <LanguageProvider>
+        <EnquiryProvider>
+          <BrowserRouter>
+            <ScrollToTop />
+            <div className="flex min-h-screen flex-col">
+              <Header />
+              <div className="flex-1">
+                <AnimatedRoutes />
+              </div>
+              <Footer />
+              <FloatingActions />
+              <EnquiryModal />
             </div>
-            <Footer />
-            <FloatingActions />
-            <EnquiryModal />
-          </div>
-        </BrowserRouter>
-      </EnquiryProvider>
+          </BrowserRouter>
+        </EnquiryProvider>
+      </LanguageProvider>
     </MotionConfig>
   );
 }

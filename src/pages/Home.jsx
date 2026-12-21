@@ -18,6 +18,7 @@ import {
 } from 'react-icons/fa';
 import HeroSection from '../components/HeroSection';
 import AnimatedCounter from '../components/AnimatedCounter';
+import FounderSection from '../components/FounderSection';
 import PackageCard from '../components/PackageCard';
 import {
   SectionHeading,
@@ -28,6 +29,7 @@ import { siteConfig, buildWhatsAppUrl } from '../data/siteConfig';
 import packagesData from '../data/packages.json';
 import destinationsData from '../data/destinations.json';
 import { useEnquiry } from '../context/EnquiryContext';
+import { useLanguage } from '../context/LanguageContext';
 
 const iconMap = {
   crown: FaCrown,
@@ -40,12 +42,17 @@ const iconMap = {
 
 export default function Home() {
   const { openEnquiry } = useEnquiry();
+  const { t, dict } = useLanguage();
   const [testimonialIdx, setTestimonialIdx] = useState(0);
   const [openFaq, setOpenFaq] = useState(0);
   const [lightboxIdx, setLightboxIdx] = useState(null);
 
   const featuredPackages = packagesData.filter((p) => p.featured).slice(0, 6);
   const gallery = siteConfig.gallery;
+  const testimonials = dict.testimonials || siteConfig.testimonials;
+  const faqs = dict.faqs || siteConfig.faqs;
+  const whyList = dict.whyChooseUs || siteConfig.whyChooseUs;
+  const statLabels = dict.home?.stats || siteConfig.stats.map((s) => s.label);
 
   // Keyboard navigation for lightbox
   useEffect(() => {
@@ -59,15 +66,14 @@ export default function Home() {
     return () => window.removeEventListener('keydown', onKey);
   }, [lightboxIdx, gallery.length]);
 
-  // Auto-advance testimonials subtly
   useEffect(() => {
-    const t = setInterval(() => {
-      setTestimonialIdx((i) => (i + 1) % siteConfig.testimonials.length);
+    const timer = setInterval(() => {
+      setTestimonialIdx((i) => (i + 1) % testimonials.length);
     }, 6500);
-    return () => clearInterval(t);
-  }, []);
+    return () => clearInterval(timer);
+  }, [testimonials.length]);
 
-  const currentTestimonial = siteConfig.testimonials[testimonialIdx];
+  const currentTestimonial = testimonials[testimonialIdx] || testimonials[0];
 
   return (
     <div className="bg-blockprint">
@@ -88,14 +94,16 @@ export default function Home() {
             className="mx-auto max-w-3xl text-center"
           >
             <p className="font-accent text-xl italic text-saffron-dark sm:text-2xl">
-              “Padharo Mhare Desh”
+              {t('home.introPhrase')}
             </p>
             <h2 className="mt-2 font-serif text-3xl font-bold text-maroon-deep sm:text-4xl">
-              Authentic Journeys Across the Land of Kings
+              {t('home.introTitle')}
             </h2>
             <MandalaDivider className="my-4" />
             <p className="text-sm leading-relaxed text-sandstone-dark/85 sm:text-base">
-              At <strong className="text-maroon-deep">{siteConfig.brandName}</strong>, every journey is crafted like a royal welcome. Whether you dream of pink sandstone sunrises in Jaipur, camel caravans in Jaisalmer, serene boat cruises in Udaipur, or spotless private cars with polite local chauffeurs—we handle every detail with warmth and honesty.
+              {t('home.introPrefix') ? `${t('home.introPrefix')} ` : ''}
+              <strong className="text-maroon-deep">{siteConfig.brandName}</strong>{' '}
+              {t('home.introBody')}
             </p>
           </motion.div>
 
@@ -114,7 +122,7 @@ export default function Home() {
                   <AnimatedCounter value={stat.value} suffix={stat.suffix} />
                 </p>
                 <p className="mt-1.5 text-xs font-medium uppercase tracking-wider text-maroon-deep/80">
-                  {stat.label}
+                  {statLabels[idx] || stat.label}
                 </p>
               </motion.div>
             ))}
@@ -122,13 +130,16 @@ export default function Home() {
         </div>
       </section>
 
+      {/* 2B. MEET THE FOUNDER SECTION */}
+      <FounderSection />
+
       {/* 3. POPULAR PACKAGES (6 CARDS) */}
       <section className="bg-blockprint-warm border-y border-gold/25 py-16 sm:py-24">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 3xl:max-w-[1680px]">
           <SectionHeading
-            eyebrow="Curated Itineraries"
-            title="Popular Tour Packages"
-            subtitle="Handpicked Rajasthan journeys balancing iconic forts, tranquil heritage havelis, desert camps and comfortable private highway drives."
+            eyebrow={t('home.packagesEyebrow')}
+            title={t('home.packagesTitle')}
+            subtitle={t('home.packagesSubtitle')}
           />
 
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
@@ -142,7 +153,7 @@ export default function Home() {
               to="/packages"
               className="inline-flex items-center gap-2.5 rounded-full bg-maroon px-8 py-3.5 text-xs font-semibold uppercase tracking-widest text-sandstone shadow-royal transition hover:-translate-y-0.5 hover:bg-saffron"
             >
-              View All 8 Packages
+              {t('home.viewAllPackages')}
               <FaArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
@@ -153,49 +164,55 @@ export default function Home() {
       <section className="relative py-16 sm:py-24">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 3xl:max-w-[1680px]">
           <SectionHeading
-            eyebrow="Explore By City"
-            title="Top Royal Destinations"
-            subtitle="From cobalt-blue rooftops and rose-pink palaces to golden desert dunes and emerald tiger reserves."
+            eyebrow={t('home.destEyebrow')}
+            title={t('home.destTitle')}
+            subtitle={t('home.destSubtitle')}
           />
 
           <div className="mt-12 grid grid-cols-1 gap-6 xs:grid-cols-2 lg:grid-cols-4">
-            {destinationsData.map((dest, idx) => (
-              <motion.div
-                key={dest.id}
-                initial={{ opacity: 0, y: 26 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.5, delay: (idx % 4) * 0.08 }}
-                className="group"
-              >
-                <Link
-                  to="/destinations"
-                  className="block overflow-hidden border-2 border-gold/40 bg-white p-2 shadow-card transition duration-300 jharokha-arch-frame hover:-translate-y-1.5 hover:border-saffron hover:shadow-royal"
+            {destinationsData.map((dest, idx) => {
+              const loc = dict.destinationsText?.[dest.id] || {};
+              const name = loc.name || dest.name;
+              const nickname = loc.nickname || dest.nickname;
+              const bestTime = loc.bestTime || dest.bestTime;
+              return (
+                <motion.div
+                  key={dest.id}
+                  initial={{ opacity: 0, y: 26 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.5, delay: (idx % 4) * 0.08 }}
+                  className="group"
                 >
-                  <div className="relative aspect-[4/5] overflow-hidden jharokha-arch-frame bg-maroon-deep">
-                    <img
-                      src={dest.image}
-                      alt={`${dest.name} — ${dest.nickname}`}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-maroon-deep/90 via-maroon-deep/20 to-transparent" />
-                    <div className="absolute inset-x-0 bottom-0 p-5 text-center text-sandstone">
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-gold-light">
-                        {dest.nickname}
-                      </p>
-                      <h3 className="mt-1 font-serif text-xl font-bold sm:text-2xl">
-                        {dest.name}
-                      </h3>
-                      <p className="mt-1 text-[11px] text-sandstone-warm/80">
-                        Best: {dest.bestTime}
-                      </p>
+                  <Link
+                    to="/destinations"
+                    className="block overflow-hidden border-2 border-gold/40 bg-white p-2 shadow-card transition duration-300 jharokha-arch-frame hover:-translate-y-1.5 hover:border-saffron hover:shadow-royal"
+                  >
+                    <div className="relative aspect-[4/5] overflow-hidden jharokha-arch-frame bg-maroon-deep">
+                      <img
+                        src={dest.image}
+                        alt={`${name} — ${nickname}`}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-maroon-deep/90 via-maroon-deep/20 to-transparent" />
+                      <div className="absolute inset-x-0 bottom-0 p-5 text-center text-sandstone">
+                        <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-gold-light">
+                          {nickname}
+                        </p>
+                        <h3 className="mt-1 font-serif text-xl font-bold sm:text-2xl">
+                          {name}
+                        </h3>
+                        <p className="mt-1 text-[11px] text-sandstone-warm/80">
+                          {t('home.bestLabel')}: {bestTime}
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                </Link>
-              </motion.div>
-            ))}
+                  </Link>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -205,14 +222,15 @@ export default function Home() {
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 3xl:max-w-[1680px]">
           <SectionHeading
             dark
-            eyebrow="Royal Promise"
-            title="Why Travel With Us"
-            subtitle="Thoughtful planning, spotless vehicles and warm Rajasthani hospitality built on years of local trust."
+            eyebrow={t('home.whyEyebrow')}
+            title={t('home.whyTitle')}
+            subtitle={t('home.whySubtitle')}
           />
 
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {siteConfig.whyChooseUs.map((item, idx) => {
               const Icon = iconMap[item.icon] || FaCrown;
+              const copy = whyList[idx] || item;
               return (
                 <motion.div
                   key={item.id}
@@ -226,10 +244,10 @@ export default function Home() {
                     <Icon className="h-5 w-5" />
                   </div>
                   <h3 className="mt-5 font-serif text-lg font-bold text-gold-light">
-                    {item.title}
+                    {copy.title}
                   </h3>
                   <p className="mt-2.5 text-sm leading-relaxed text-sandstone-warm/80">
-                    {item.description}
+                    {copy.description}
                   </p>
                 </motion.div>
               );
@@ -242,39 +260,44 @@ export default function Home() {
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 3xl:max-w-[1680px]">
           <SectionHeading
-            eyebrow="Visual Moments"
-            title="Glimpses of Rajasthan"
-            subtitle="Sunlit sandstone bastions, evening ghats, folk dances and timeless desert silhouettes."
+            eyebrow={t('home.galleryEyebrow')}
+            title={t('home.galleryTitle')}
+            subtitle={t('home.gallerySubtitle')}
           />
 
           <div className="mt-12 columns-2 gap-4 space-y-4 md:columns-3 lg:columns-4">
-            {gallery.map((item, idx) => (
-              <motion.button
-                key={item.id}
-                type="button"
-                initial={{ opacity: 0, scale: 0.96 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true, amount: 0.12 }}
-                transition={{ duration: 0.45, delay: (idx % 4) * 0.05 }}
-                onClick={() => setLightboxIdx(idx)}
-                className="group relative block w-full break-inside-avoid overflow-hidden rounded-2xl border border-gold/30 bg-sandstone-warm text-left shadow-card focus:outline-none"
-                aria-label={`Open photo: ${item.title} in ${item.location}`}
-              >
-                <img
-                  src={item.image}
-                  alt={`${item.title} — ${item.location}`}
-                  loading="lazy"
-                  decoding="async"
-                  className={`w-full object-cover transition-transform duration-700 group-hover:scale-110 ${
-                    item.tall ? 'aspect-[3/4]' : 'aspect-[4/3]'
-                  }`}
-                />
-                <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-maroon-deep/85 via-transparent to-transparent p-3.5 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                  <p className="font-serif text-sm font-bold text-sandstone">{item.title}</p>
-                  <p className="text-[11px] text-gold-light">{item.location}</p>
-                </div>
-              </motion.button>
-            ))}
+            {gallery.map((item, idx) => {
+              const gCopy = dict.galleryText?.[item.id] || {};
+              const title = gCopy.title || item.title;
+              const location = gCopy.location || item.location;
+              return (
+                <motion.button
+                  key={item.id}
+                  type="button"
+                  initial={{ opacity: 0, scale: 0.96 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true, amount: 0.12 }}
+                  transition={{ duration: 0.45, delay: (idx % 4) * 0.05 }}
+                  onClick={() => setLightboxIdx(idx)}
+                  className="group relative block w-full break-inside-avoid overflow-hidden rounded-2xl border border-gold/30 bg-sandstone-warm text-left shadow-card focus:outline-none"
+                  aria-label={`${title} — ${location}`}
+                >
+                  <img
+                    src={item.image}
+                    alt={`${title} — ${location}`}
+                    loading="lazy"
+                    decoding="async"
+                    className={`w-full object-cover transition-transform duration-700 group-hover:scale-110 ${
+                      item.tall ? 'aspect-[3/4]' : 'aspect-[4/3]'
+                    }`}
+                  />
+                  <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-maroon-deep/85 via-transparent to-transparent p-3.5 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                    <p className="font-serif text-sm font-bold text-sandstone">{title}</p>
+                    <p className="text-[11px] text-gold-light">{location}</p>
+                  </div>
+                </motion.button>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -283,8 +306,8 @@ export default function Home() {
       <section className="bg-blockprint-warm border-y border-gold/25 py-16 sm:py-24">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-10">
           <SectionHeading
-            eyebrow="Traveller Stories"
-            title="Words From Our Guests"
+            eyebrow={t('home.testimonialsEyebrow')}
+            title={t('home.testimonialsTitle')}
           />
 
           <div className="relative mt-10 rounded-3xl rajput-border bg-white p-7 text-center shadow-royal sm:p-12">
@@ -293,7 +316,7 @@ export default function Home() {
             <div className="mt-6 min-h-[160px] flex flex-col justify-center">
               <AnimatePresence mode="wait">
                 <motion.div
-                  key={currentTestimonial.id}
+                  key={testimonialIdx}
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -12 }}
@@ -317,15 +340,12 @@ export default function Home() {
               </AnimatePresence>
             </div>
 
-            {/* Carousel Controls */}
             <div className="mt-8 flex items-center justify-center gap-4">
               <button
                 type="button"
                 aria-label="Previous testimonial"
                 onClick={() =>
-                  setTestimonialIdx(
-                    (i) => (i - 1 + siteConfig.testimonials.length) % siteConfig.testimonials.length
-                  )
+                  setTestimonialIdx((i) => (i - 1 + testimonials.length) % testimonials.length)
                 }
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-maroon/25 text-maroon transition hover:bg-maroon hover:text-sandstone"
               >
@@ -333,11 +353,11 @@ export default function Home() {
               </button>
 
               <div className="flex items-center gap-2">
-                {siteConfig.testimonials.map((t, idx) => (
+                {testimonials.map((_, idx) => (
                   <button
-                    key={t.id}
+                    key={idx}
                     type="button"
-                    aria-label={`View review ${idx + 1}`}
+                    aria-label={`${idx + 1}`}
                     onClick={() => setTestimonialIdx(idx)}
                     className={`h-2 rounded-full transition-all ${
                       idx === testimonialIdx ? 'w-7 bg-saffron' : 'w-2 bg-gold/40'
@@ -349,9 +369,7 @@ export default function Home() {
               <button
                 type="button"
                 aria-label="Next testimonial"
-                onClick={() =>
-                  setTestimonialIdx((i) => (i + 1) % siteConfig.testimonials.length)
-                }
+                onClick={() => setTestimonialIdx((i) => (i + 1) % testimonials.length)}
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-maroon/25 text-maroon transition hover:bg-maroon hover:text-sandstone"
               >
                 <FaChevronRight className="h-3.5 w-3.5" />
@@ -365,12 +383,12 @@ export default function Home() {
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <SectionHeading
-            eyebrow="Good To Know"
-            title="Frequently Asked Questions"
+            eyebrow={t('home.faqEyebrow')}
+            title={t('home.faqTitle')}
           />
 
           <div className="mt-10 space-y-3.5">
-            {siteConfig.faqs.map((faq, idx) => {
+            {faqs.map((faq, idx) => {
               const isOpen = openFaq === idx;
               return (
                 <div
@@ -425,14 +443,14 @@ export default function Home() {
 
         <div className="relative z-10 mx-auto max-w-4xl px-4 text-center text-sandstone sm:px-6">
           <p className="font-accent text-xl italic text-gold-light sm:text-2xl">
-            Your Royal Story Awaits
+            {t('home.ctaPhrase')}
           </p>
           <h2 className="mt-2 font-serif text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">
-            Ready to Journey Through Rajasthan?
+            {t('home.ctaTitle')}
           </h2>
           <MandalaDivider dark className="my-5" />
           <p className="mx-auto max-w-2xl text-sm leading-relaxed text-sandstone-warm/90 sm:text-base">
-            Tell us your travel dates and wishlist. Our Jaipur specialists will send a custom itinerary with a personalised quote and the ideal private AC car—completely free of obligation.
+            {t('home.ctaBody')}
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <button
@@ -440,16 +458,16 @@ export default function Home() {
               onClick={() => openEnquiry()}
               className="rounded-full bg-saffron px-8 py-3.5 text-xs font-semibold uppercase tracking-widest text-white shadow-gold transition hover:-translate-y-0.5 hover:bg-saffron-light sm:text-sm"
             >
-              Plan My Trip
+              {t('hero.planMyTrip')}
             </button>
             <a
-              href={buildWhatsAppUrl()}
+              href={buildWhatsAppUrl(t('whatsappMessages.default'))}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-full border border-gold/60 bg-white/10 px-7 py-3.5 text-xs font-semibold uppercase tracking-widest text-sandstone backdrop-blur-sm transition hover:bg-[#25D366] hover:border-[#25D366] hover:text-white sm:text-sm"
             >
               <FaWhatsapp className="h-4 w-4" />
-              Chat on WhatsApp
+              {t('home.ctaChat')}
             </a>
           </div>
         </div>
@@ -466,12 +484,12 @@ export default function Home() {
             onClick={() => setLightboxIdx(null)}
             role="dialog"
             aria-modal="true"
-            aria-label="Photo gallery lightbox"
+            aria-label={t('home.galleryTitle')}
           >
             <button
               type="button"
               onClick={() => setLightboxIdx(null)}
-              aria-label="Close lightbox"
+              aria-label={t('modal.close')}
               className="absolute right-5 top-5 rounded-full border border-white/30 bg-black/40 p-2.5 text-white hover:bg-saffron"
             >
               <FaTimes className="h-5 w-5" />
@@ -479,7 +497,7 @@ export default function Home() {
 
             <button
               type="button"
-              aria-label="Previous image"
+              aria-label="Previous"
               onClick={(e) => {
                 e.stopPropagation();
                 setLightboxIdx((i) => (i - 1 + gallery.length) % gallery.length);
@@ -495,20 +513,20 @@ export default function Home() {
             >
               <img
                 src={gallery[lightboxIdx].image}
-                alt={gallery[lightboxIdx].title}
+                alt={dict.galleryText?.[gallery[lightboxIdx].id]?.title || gallery[lightboxIdx].title}
                 className="mx-auto max-h-[75vh] w-auto rounded-2xl border border-gold/40 object-contain shadow-2xl"
               />
               <p className="mt-4 font-serif text-lg font-bold text-sandstone">
-                {gallery[lightboxIdx].title}
+                {dict.galleryText?.[gallery[lightboxIdx].id]?.title || gallery[lightboxIdx].title}
               </p>
               <p className="text-xs uppercase tracking-[0.22em] text-gold-light">
-                {gallery[lightboxIdx].location}
+                {dict.galleryText?.[gallery[lightboxIdx].id]?.location || gallery[lightboxIdx].location}
               </p>
             </div>
 
             <button
               type="button"
-              aria-label="Next image"
+              aria-label="Next"
               onClick={(e) => {
                 e.stopPropagation();
                 setLightboxIdx((i) => (i + 1) % gallery.length);

@@ -4,23 +4,26 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { HiOutlineMenuAlt3, HiX } from 'react-icons/hi';
 import { FaWhatsapp, FaPhoneAlt } from 'react-icons/fa';
 import Logo from './Logo';
+import LanguageSwitcher from './LanguageSwitcher';
 import { siteConfig, buildWhatsAppUrl } from '../data/siteConfig';
 import { useEnquiry } from '../context/EnquiryContext';
-
-const navItems = [
-  { label: 'Home', to: '/' },
-  { label: 'Packages', to: '/packages' },
-  { label: 'Destinations', to: '/destinations' },
-  { label: 'Car Rental', to: '/car-rental' },
-  { label: 'About', to: '/about' },
-  { label: 'Contact', to: '/contact' },
-];
+import { useLanguage } from '../context/LanguageContext';
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const { pathname } = useLocation();
   const { openEnquiry } = useEnquiry();
+  const { t } = useLanguage();
+
+  const navItems = [
+    { label: t('nav.home'), to: '/' },
+    { label: t('nav.packages'), to: '/packages' },
+    { label: t('nav.destinations'), to: '/destinations' },
+    { label: t('nav.carRental'), to: '/car-rental' },
+    { label: t('nav.about'), to: '/about' },
+    { label: t('nav.contact'), to: '/contact' },
+  ];
 
   const isHome = pathname === '/';
   const solidHeader = scrolled || !isHome;
@@ -50,24 +53,27 @@ export default function Header() {
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
           solidHeader
-            ? 'bg-maroon-deep/95 shadow-royal backdrop-blur-md border-b border-gold/25 py-2.5'
-            : 'bg-gradient-to-b from-maroon-deep/80 via-maroon-deep/40 to-transparent py-4'
+            ? 'bg-maroon-deep/95 shadow-royal backdrop-blur-md border-b border-gold/25 py-2'
+            : 'bg-gradient-to-b from-maroon-deep/80 via-maroon-deep/40 to-transparent py-3'
         }`}
       >
-        <div className="mx-auto flex max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-10 3xl:max-w-[1680px]">
-          <Link to="/" className="group focus:outline-none" aria-label={`${siteConfig.brandName} Home`}>
-            <Logo variant="light" />
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-4 sm:px-6 lg:px-10 3xl:max-w-[1680px]">
+          <Link to="/" className="shrink-0 focus:outline-none" aria-label={`${siteConfig.brandName} Home`}>
+            <Logo
+              variant="navbar"
+              heightClass="h-[44px] xs:h-[48px] sm:h-[58px] lg:h-[56px] xl:h-[66px] 3xl:h-[74px]"
+            />
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden items-center gap-6 lg:flex xl:gap-8" aria-label="Main navigation">
+          <nav className="hidden items-center gap-5 lg:flex xl:gap-7" aria-label="Main navigation">
             {navItems.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
                 end={item.to === '/'}
                 className={({ isActive }) =>
-                  `relative py-1 text-sm font-medium tracking-wide transition-colors ${
+                  `relative py-1 text-sm font-medium tracking-wide whitespace-nowrap transition-colors ${
                     isActive
                       ? 'text-gold-light'
                       : 'text-sandstone/90 hover:text-gold-light'
@@ -90,33 +96,37 @@ export default function Header() {
           </nav>
 
           {/* Desktop Actions */}
-          <div className="hidden items-center gap-3 lg:flex">
+          <div className="hidden items-center gap-2.5 lg:flex">
             <a
               href={siteConfig.phoneHref}
               className="inline-flex items-center gap-2 rounded-full border border-gold/40 px-3.5 py-2 text-xs font-medium text-sandstone transition hover:border-gold hover:bg-gold/15"
             >
               <FaPhoneAlt className="h-3 w-3 text-gold-light" />
               <span className="hidden xl:inline">{siteConfig.phoneDisplay}</span>
-              <span className="xl:hidden">Call</span>
+              <span className="xl:hidden">{t('nav.call')}</span>
             </a>
             <button
               type="button"
               onClick={() => openEnquiry()}
-              className="rounded-full bg-saffron px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-white shadow-gold transition hover:bg-saffron-light"
+              className="whitespace-nowrap rounded-full bg-saffron px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-white shadow-gold transition hover:bg-saffron-light"
             >
-              Plan My Trip
+              {t('nav.planMyTrip')}
             </button>
+            <LanguageSwitcher />
           </div>
 
-          {/* Mobile Menu Toggle */}
-          <button
-            type="button"
-            onClick={() => setDrawerOpen(true)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-gold/35 bg-maroon-deep/60 text-sandstone transition hover:border-gold hover:text-gold-light lg:hidden"
-            aria-label="Open navigation menu"
-          >
-            <HiOutlineMenuAlt3 className="h-6 w-6" />
-          </button>
+          {/* Mobile Language Switcher + Hamburger */}
+          <div className="flex items-center gap-2 lg:hidden">
+            <LanguageSwitcher />
+            <button
+              type="button"
+              onClick={() => setDrawerOpen(true)}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-gold/35 bg-maroon-deep/60 text-sandstone transition hover:border-gold hover:text-gold-light"
+              aria-label={t('nav.menuOpen')}
+            >
+              <HiOutlineMenuAlt3 className="h-6 w-6" />
+            </button>
+          </div>
         </div>
       </header>
 
@@ -141,13 +151,13 @@ export default function Header() {
               aria-modal="true"
               aria-label="Mobile menu"
             >
-              <div className="flex items-center justify-between border-b border-gold/25 px-5 py-4">
-                <Logo variant="light" />
+              <div className="flex items-center justify-between gap-2 border-b border-gold/25 px-4 py-4">
+                <Logo variant="navbar" heightClass="h-[46px]" />
                 <button
                   type="button"
                   onClick={() => setDrawerOpen(false)}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-gold/35 text-sandstone hover:text-gold-light"
-                  aria-label="Close navigation menu"
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-gold/35 text-sandstone hover:text-gold-light"
+                  aria-label={t('nav.menuClose')}
                 >
                   <HiX className="h-5 w-5" />
                 </button>
@@ -170,6 +180,9 @@ export default function Header() {
                     {item.label}
                   </NavLink>
                 ))}
+                <div className="pt-4">
+                  <LanguageSwitcher inDrawer />
+                </div>
               </nav>
 
               <div className="space-y-3 border-t border-gold/25 p-5">
@@ -181,7 +194,7 @@ export default function Header() {
                   }}
                   className="w-full rounded-full bg-saffron py-3 text-sm font-semibold uppercase tracking-wider text-white shadow-gold transition hover:bg-saffron-light"
                 >
-                  Plan My Trip
+                  {t('nav.planMyTrip')}
                 </button>
                 <div className="grid grid-cols-2 gap-2.5">
                   <a
@@ -189,16 +202,16 @@ export default function Header() {
                     className="flex items-center justify-center gap-2 rounded-full border border-gold/40 py-2.5 text-xs font-semibold text-sandstone"
                   >
                     <FaPhoneAlt className="h-3.5 w-3.5 text-gold-light" />
-                    Call Now
+                    {t('nav.callNow')}
                   </a>
                   <a
-                    href={buildWhatsAppUrl()}
+                    href={buildWhatsAppUrl(t('whatsappMessages.default'))}
                     target="_blank"
                     rel="noreferrer"
                     className="flex items-center justify-center gap-2 rounded-full bg-[#25D366] py-2.5 text-xs font-semibold text-white"
                   >
                     <FaWhatsapp className="h-4 w-4" />
-                    WhatsApp
+                    {t('nav.whatsapp')}
                   </a>
                 </div>
               </div>

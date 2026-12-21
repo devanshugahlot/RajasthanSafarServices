@@ -3,10 +3,12 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { HiX } from 'react-icons/hi';
 import { FaWhatsapp, FaEnvelope, FaCheckCircle } from 'react-icons/fa';
 import { useEnquiry } from '../context/EnquiryContext';
+import { useLanguage } from '../context/LanguageContext';
 import { buildWhatsAppUrl, buildMailtoUrl, siteConfig } from '../data/siteConfig';
 
 export default function EnquiryModal() {
   const { isOpen, prefill, closeEnquiry } = useEnquiry();
+  const { t } = useLanguage();
   const [form, setForm] = useState({
     name: '',
     phone: '',
@@ -25,15 +27,15 @@ export default function EnquiryModal() {
         name: '',
         phone: '',
         email: '',
-        destination: prefill.destination || prefill.packageName || 'Full Rajasthan Tour',
+        destination: prefill.destination || prefill.packageName || t('hero.fullTour'),
         date: prefill.date || '',
         travellers: prefill.travellers || '2',
-        message: prefill.message || (prefill.packageName ? `Interested in the "${prefill.packageName}" package.` : ''),
+        message: prefill.message || (prefill.packageName ? `${prefill.packageName}` : ''),
       });
       setErrors({});
       setSubmitted(false);
     }
-  }, [isOpen, prefill]);
+  }, [isOpen, prefill, t]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -49,25 +51,25 @@ export default function EnquiryModal() {
 
   const validate = () => {
     const errs = {};
-    if (!form.name.trim()) errs.name = 'Please enter your name.';
+    if (!form.name.trim()) errs.name = t('modal.errName');
     if (!form.phone.trim() || form.phone.replace(/\D/g, '').length < 8)
-      errs.phone = 'Please enter a valid phone / WhatsApp number.';
+      errs.phone = t('modal.errPhone');
     if (form.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email))
-      errs.email = 'Please enter a valid email address.';
+      errs.email = t('modal.errEmail');
     setErrors(errs);
     return Object.keys(errs).length === 0;
   };
 
   const buildMessageText = () =>
     [
-      `Namaste ${siteConfig.brandName}!`,
-      `Name: ${form.name}`,
-      `Phone: ${form.phone}`,
-      form.email ? `Email: ${form.email}` : null,
-      `Destination / Package: ${form.destination}`,
-      form.date ? `Travel Date: ${form.date}` : null,
-      `Travellers: ${form.travellers}`,
-      form.message ? `Notes: ${form.message}` : null,
+      `${t('whatsappMessages.default')}`,
+      `${t('modal.nameLabel').replace(' *', '')}: ${form.name}`,
+      `${t('modal.phoneLabel').replace(' *', '')}: ${form.phone}`,
+      form.email ? `${t('contact.emailField')}: ${form.email}` : null,
+      `${t('modal.destinationLabel')}: ${form.destination}`,
+      form.date ? `${t('modal.dateLabel')}: ${form.date}` : null,
+      `${t('modal.travellersLabel')}: ${form.travellers}`,
+      form.message ? `${t('contact.messageField')}: ${form.message}` : null,
     ]
       .filter(Boolean)
       .join('\n');
@@ -82,7 +84,7 @@ export default function EnquiryModal() {
   const handleEmailFallback = () => {
     if (!validate()) return;
     window.location.href = buildMailtoUrl(
-      `Rajasthan Tour Enquiry — ${form.destination}`,
+      `${siteConfig.brandName} — ${form.destination}`,
       buildMessageText()
     );
     setSubmitted(true);
@@ -95,7 +97,7 @@ export default function EnquiryModal() {
           className="fixed inset-0 z-[70] flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
-          aria-label="Plan your Rajasthan trip enquiry form"
+          aria-label={t('modal.title')}
         >
           <motion.div
             initial={{ opacity: 0 }}
@@ -116,16 +118,16 @@ export default function EnquiryModal() {
             <div className="bg-royal-pattern px-6 py-5 text-sandstone border-b border-gold/30 flex items-start justify-between gap-4">
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-gold-light">
-                  Tailor-Made Journey
+                  {t('modal.eyebrow')}
                 </p>
                 <h2 className="mt-1 font-serif text-2xl font-bold">
-                  Plan Your Royal Trip
+                  {t('modal.title')}
                 </h2>
               </div>
               <button
                 type="button"
                 onClick={closeEnquiry}
-                aria-label="Close enquiry modal"
+                aria-label={t('modal.close')}
                 className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gold/35 text-sandstone transition hover:bg-saffron hover:border-saffron hover:text-white"
               >
                 <HiX className="h-5 w-5" />
@@ -137,17 +139,17 @@ export default function EnquiryModal() {
                 <div className="py-6 text-center space-y-4">
                   <FaCheckCircle className="mx-auto h-14 w-14 text-green-600" />
                   <h3 className="font-serif text-2xl font-bold text-maroon-deep">
-                    Khamma Ghani, {form.name}!
+                    {t('modal.successTitle')}, {form.name}!
                   </h3>
                   <p className="text-sm text-sandstone-dark/80 max-w-sm mx-auto">
-                    Your enquiry window has opened. Our Jaipur travel specialists will reply with a personalized itinerary and honest quote shortly.
+                    {t('modal.successBody')}
                   </p>
                   <button
                     type="button"
                     onClick={closeEnquiry}
                     className="mt-2 rounded-full bg-maroon px-7 py-2.5 text-xs font-semibold uppercase tracking-wider text-sandstone hover:bg-saffron transition"
                   >
-                    Back to Website
+                    {t('modal.backBtn')}
                   </button>
                 </div>
               ) : (
@@ -155,13 +157,13 @@ export default function EnquiryModal() {
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div>
                       <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-maroon">
-                        Full Name *
+                        {t('modal.nameLabel')}
                       </label>
                       <input
                         type="text"
                         value={form.name}
                         onChange={(e) => setForm({ ...form, name: e.target.value })}
-                        placeholder="e.g. Aarav Sharma"
+                        placeholder={t('modal.namePlaceholder')}
                         className="w-full rounded-xl border border-sandstone-border bg-white px-3.5 py-2.5 text-sm focus:border-saffron focus:outline-none"
                       />
                       {errors.name && <p className="mt-1 text-xs text-red-700">{errors.name}</p>}
@@ -169,13 +171,13 @@ export default function EnquiryModal() {
 
                     <div>
                       <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-maroon">
-                        Phone / WhatsApp *
+                        {t('modal.phoneLabel')}
                       </label>
                       <input
                         type="tel"
                         value={form.phone}
                         onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                        placeholder="+91 98XXX XXXXX"
+                        placeholder={siteConfig.phoneDisplay}
                         className="w-full rounded-xl border border-sandstone-border bg-white px-3.5 py-2.5 text-sm focus:border-saffron focus:outline-none"
                       />
                       {errors.phone && <p className="mt-1 text-xs text-red-700">{errors.phone}</p>}
@@ -185,13 +187,13 @@ export default function EnquiryModal() {
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div>
                       <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-maroon">
-                        Email (Optional)
+                        {t('modal.emailLabel')}
                       </label>
                       <input
                         type="email"
                         value={form.email}
                         onChange={(e) => setForm({ ...form, email: e.target.value })}
-                        placeholder="you@example.com"
+                        placeholder={siteConfig.email}
                         className="w-full rounded-xl border border-sandstone-border bg-white px-3.5 py-2.5 text-sm focus:border-saffron focus:outline-none"
                       />
                       {errors.email && <p className="mt-1 text-xs text-red-700">{errors.email}</p>}
@@ -199,13 +201,13 @@ export default function EnquiryModal() {
 
                     <div>
                       <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-maroon">
-                        Destination / Package
+                        {t('modal.destinationLabel')}
                       </label>
                       <input
                         type="text"
                         value={form.destination}
                         onChange={(e) => setForm({ ...form, destination: e.target.value })}
-                        placeholder="Jaipur, Udaipur, Jaisalmer..."
+                        placeholder={t('modal.destinationPlaceholder')}
                         className="w-full rounded-xl border border-sandstone-border bg-white px-3.5 py-2.5 text-sm focus:border-saffron focus:outline-none"
                       />
                     </div>
@@ -214,7 +216,7 @@ export default function EnquiryModal() {
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div>
                       <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-maroon">
-                        Preferred Start Date
+                        {t('modal.dateLabel')}
                       </label>
                       <input
                         type="date"
@@ -226,7 +228,7 @@ export default function EnquiryModal() {
 
                     <div>
                       <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-maroon">
-                        Number of Travellers
+                        {t('modal.travellersLabel')}
                       </label>
                       <select
                         value={form.travellers}
@@ -235,7 +237,7 @@ export default function EnquiryModal() {
                       >
                         {['1', '2', '3', '4', '5-6', '7-10', '10+ Group'].map((n) => (
                           <option key={n} value={n}>
-                            {n} {n === '1' ? 'Guest' : 'Guests'}
+                            {n === '10+ Group' ? t('hero.groupOption') : `${n} ${n === '1' ? t('hero.guest') : t('hero.guests')}`}
                           </option>
                         ))}
                       </select>
@@ -244,13 +246,13 @@ export default function EnquiryModal() {
 
                   <div>
                     <label className="mb-1 block text-xs font-semibold uppercase tracking-wider text-maroon">
-                      Special Requests / Message
+                      {t('modal.messageLabel')}
                     </label>
                     <textarea
                       rows={3}
                       value={form.message}
                       onChange={(e) => setForm({ ...form, message: e.target.value })}
-                      placeholder="Hotel preference (heritage/luxury), car type, sightseeing ideas..."
+                      placeholder={t('modal.messagePlaceholder')}
                       className="w-full rounded-xl border border-sandstone-border bg-white px-3.5 py-2.5 text-sm focus:border-saffron focus:outline-none"
                     />
                   </div>
@@ -261,7 +263,7 @@ export default function EnquiryModal() {
                       className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-xs font-semibold uppercase tracking-wider text-white shadow-md transition hover:brightness-95"
                     >
                       <FaWhatsapp className="h-4 w-4" />
-                      Send via WhatsApp
+                      {t('modal.sendWhatsApp')}
                     </button>
                     <button
                       type="button"
@@ -269,7 +271,7 @@ export default function EnquiryModal() {
                       className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-maroon px-5 py-3 text-xs font-semibold uppercase tracking-wider text-maroon transition hover:bg-maroon hover:text-sandstone"
                     >
                       <FaEnvelope className="h-3.5 w-3.5" />
-                      Send via Email
+                      {t('modal.sendEmail')}
                     </button>
                   </div>
                 </form>

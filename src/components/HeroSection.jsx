@@ -10,6 +10,7 @@ import {
 import { siteConfig, buildWhatsAppUrl } from '../data/siteConfig';
 import { JharokhaBottomBorder, BrassLantern } from './DecorativePatterns';
 import { useEnquiry } from '../context/EnquiryContext';
+import { useLanguage } from '../context/LanguageContext';
 
 const SLIDE_INTERVAL = 5000;
 
@@ -31,9 +32,11 @@ export default function HeroSection() {
   const touchStartX = useRef(null);
   const prefersReduced = useReducedMotion();
   const { openEnquiry } = useEnquiry();
+  const { t, dict } = useLanguage();
 
   const slides = siteConfig.heroSlides;
   const activeSlide = slides[index];
+  const slideCopy = dict.hero?.slides?.[activeSlide.id] || activeSlide;
 
   useEffect(() => {
     if (paused || prefersReduced) return;
@@ -62,15 +65,16 @@ export default function HeroSection() {
 
   const handleQuickSearch = (e) => {
     e.preventDefault();
+    const localizedDest = dict.citiesMap?.[quickDest] || quickDest;
     openEnquiry({
-      destination: quickDest,
+      destination: localizedDest,
       date: quickDate,
       travellers: quickTravellers,
-      message: `Looking for a custom ${quickDest} trip for ${quickTravellers} traveller(s)${quickDate ? ` beginning around ${quickDate}` : ''}.`,
+      message: `${t('hero.destination')}: ${localizedDest} | ${t('hero.travellers')}: ${quickTravellers}${quickDate ? ` | ${t('hero.travelDate')}: ${quickDate}` : ''}`,
     });
   };
 
-  const words = activeSlide.heading.split(' ');
+  const words = slideCopy.heading.split(' ');
 
   return (
     <section
@@ -177,7 +181,7 @@ export default function HeroSection() {
                 className="mb-3 inline-flex items-center gap-2.5 rounded-full border border-gold/45 bg-maroon-deep/45 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.26em] text-gold-light backdrop-blur-sm sm:text-xs"
               >
                 <span className="h-1.5 w-1.5 rotate-45 bg-saffron-light" />
-                {activeSlide.eyebrow}
+                {slideCopy.eyebrow}
               </motion.p>
 
               <h1 className="font-serif text-[2.25rem] font-bold leading-[1.1] tracking-wide text-sandstone drop-shadow-lg xs:text-[2.6rem] sm:text-5xl md:text-6xl lg:text-[4.25rem] 3xl:text-[5rem]">
@@ -204,7 +208,7 @@ export default function HeroSection() {
                 transition={{ duration: 0.6, delay: prefersReduced ? 0 : 0.32 }}
                 className="mt-5 max-w-xl text-sm leading-relaxed text-sandstone-warm/95 drop-shadow sm:text-base lg:text-lg"
               >
-                {activeSlide.subtitle}
+                {slideCopy.subtitle}
               </motion.p>
             </motion.div>
           </AnimatePresence>
@@ -213,21 +217,21 @@ export default function HeroSection() {
           <div className="mt-7 flex flex-wrap items-center gap-3.5 sm:mt-9">
             <button
               type="button"
-              onClick={() => openEnquiry({ destination: activeSlide.destinationValue })}
+              onClick={() => openEnquiry({ destination: dict.citiesMap?.[activeSlide.destinationValue] || activeSlide.destinationValue })}
               className="rounded-full bg-saffron px-7 py-3.5 text-xs font-semibold uppercase tracking-wider text-white shadow-gold transition hover:-translate-y-0.5 hover:bg-saffron-light sm:text-sm"
             >
-              Plan My Trip
+              {t('hero.planMyTrip')}
             </button>
             <a
               href={buildWhatsAppUrl(
-                `Namaste! I saw ${activeSlide.heading} on Rajasthan Safar Services. Please help me plan a tour.`
+                `${t('whatsappMessages.heroPrefix')} ${slideCopy.heading} ${t('whatsappMessages.heroSuffix')}`
               )}
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2.5 rounded-full border border-gold/60 bg-maroon-deep/55 px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-sandstone backdrop-blur-sm transition hover:-translate-y-0.5 hover:bg-[#25D366] hover:border-[#25D366] hover:text-white sm:text-sm"
             >
               <FaWhatsapp className="h-4 w-4" />
-              WhatsApp Us
+              {t('hero.whatsappUs')}
             </a>
           </div>
 
@@ -266,7 +270,7 @@ export default function HeroSection() {
           >
             <label className="flex flex-col gap-1">
               <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-maroon">
-                Destination
+                {t('hero.destination')}
               </span>
               <select
                 value={quickDest}
@@ -275,7 +279,7 @@ export default function HeroSection() {
               >
                 {['Jaipur', 'Udaipur', 'Jodhpur', 'Jaisalmer', 'Pushkar', 'Mount Abu', 'Ranthambore', 'Bikaner', 'Full Rajasthan Tour'].map((city) => (
                   <option key={city} value={city}>
-                    {city}
+                    {dict.citiesMap?.[city] || city}
                   </option>
                 ))}
               </select>
@@ -283,7 +287,7 @@ export default function HeroSection() {
 
             <label className="flex flex-col gap-1">
               <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-maroon">
-                Travel Date
+                {t('hero.travelDate')}
               </span>
               <input
                 type="date"
@@ -296,7 +300,7 @@ export default function HeroSection() {
 
             <label className="flex flex-col gap-1">
               <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-maroon">
-                Travellers
+                {t('hero.travellers')}
               </span>
               <select
                 value={quickTravellers}
@@ -305,7 +309,7 @@ export default function HeroSection() {
               >
                 {['1', '2', '3', '4', '5-6', '7-10', '10+ Group'].map((n) => (
                   <option key={n} value={n}>
-                    {n} {n === '1' ? 'Guest' : 'Guests'}
+                    {n === '10+ Group' ? t('hero.groupOption') : `${n} ${n === '1' ? t('hero.guest') : t('hero.guests')}`}
                   </option>
                 ))}
               </select>
@@ -316,7 +320,7 @@ export default function HeroSection() {
               className="inline-flex h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-maroon px-6 text-xs font-semibold uppercase tracking-wider text-sandstone transition hover:bg-saffron sm:col-span-2 lg:col-span-1 lg:w-auto"
             >
               <FaSearch className="h-3.5 w-3.5" />
-              Get Quote
+              {t('hero.getQuote')}
             </button>
           </form>
 
@@ -324,10 +328,10 @@ export default function HeroSection() {
           <div className="mt-3 hidden justify-center lg:flex">
             <a
               href="#royal-intro"
-              aria-label="Scroll to explore"
+              aria-label={t('hero.scroll')}
               className="inline-flex flex-col items-center gap-1 text-[10px] uppercase tracking-[0.26em] text-gold-light/85 transition hover:text-gold-light"
             >
-              <span>Scroll</span>
+              <span>{t('hero.scroll')}</span>
               <motion.span
                 animate={prefersReduced ? {} : { y: [0, 5, 0] }}
                 transition={{ duration: 1.8, repeat: Infinity }}

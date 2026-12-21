@@ -155,3 +155,23 @@
     scroll-behavior: auto;
   }
 }
+
+/* Devanagari typography when Hindi is active */
+html.lang-hi body {
+  font-family: 'Noto Sans Devanagari', 'Poppins', 'Inter', system-ui, sans-serif;
+  line-height: 1.75;
+}
+
+html.lang-hi h1,
+html.lang-hi h2,
+html.lang-hi h3,
+html.lang-hi h4,
+html.lang-hi .font-serif {
+  font-family: 'Noto Serif Devanagari', 'Cinzel', 'Playfair Display', Georgia, serif;
+}
+
+/* Vertical right-edge mobile side tabs reading bottom-to-top */
+.vertical-side-tab {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}

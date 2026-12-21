@@ -6,39 +6,22 @@ import AnimatedCounter from '../components/AnimatedCounter';
 import { SectionHeading } from '../components/DecorativePatterns';
 import { siteConfig } from '../data/siteConfig';
 import { useEnquiry } from '../context/EnquiryContext';
+import { useLanguage } from '../context/LanguageContext';
 
-const values = [
-  {
-    icon: FaHeart,
-    title: 'Atithi Devo Bhava',
-    text: 'Every guest is welcomed like royalty—with genuine care, local stories and warmth from pickup to farewell.',
-  },
-  {
-    icon: FaShieldAlt,
-    title: 'Safety & Comfort First',
-    text: 'Police-verified chauffeurs, sanitized AC vehicles and 24/7 trip monitoring give families total peace of mind.',
-  },
-  {
-    icon: FaMapMarkedAlt,
-    title: 'True Local Insight',
-    text: 'Skip tourist traps. We guide you to authentic folk evenings, sunrise viewpoints and timeless artisan quarters.',
-  },
-  {
-    icon: FaHandshake,
-    title: 'Personalised Quotes',
-    text: 'Transparent, tailored quotes covering stays, transfers and allowances—clear inclusions before you travel.',
-  },
-];
+const valueIcons = [FaHeart, FaShieldAlt, FaMapMarkedAlt, FaHandshake];
 
 export default function About() {
   const { openEnquiry } = useEnquiry();
+  const { t, dict } = useLanguage();
+  const values = dict.about?.values || [];
+  const statLabels = dict.home?.stats || siteConfig.stats.map((s) => s.label);
 
   return (
     <div className="bg-blockprint min-h-screen">
       <PageBanner
-        eyebrow="Our Story"
-        title={`About ${siteConfig.brandName}`}
-        subtitle="Born in Jaipur with a simple promise: to share the living beauty, music, forts and heartfelt hospitality of Rajasthan with every traveller."
+        eyebrow={t('about.eyebrow')}
+        title={`${t('about.titlePrefix')} ${siteConfig.brandName}`}
+        subtitle={t('about.subtitle')}
         image="/images/city-palace-udaipur.jpg"
       />
 
@@ -53,7 +36,7 @@ export default function About() {
           >
             <img
               src="/images/rajasthani-folk-dance.jpg"
-              alt="Traditional Rajasthani folk culture and hospitality"
+              alt={t('founder.alt')}
               className="aspect-[4/3] w-full object-cover jharokha-clip"
             />
           </motion.div>
@@ -66,30 +49,30 @@ export default function About() {
             className="space-y-4"
           >
             <p className="text-xs font-semibold uppercase tracking-[0.26em] text-saffron-dark">
-              Since {siteConfig.foundedYear} • Jaipur, Rajasthan
+              {siteConfig.foundedYear} • {t('about.sinceLabel')}
             </p>
             <h2 className="font-serif text-3xl font-bold text-maroon-deep sm:text-4xl">
-              Crafting Memorable Journeys Through the Land of Kings
+              {t('about.heading')}
             </h2>
             <p className="text-sm leading-relaxed text-sandstone-dark/85 sm:text-base">
-              Founded by lifelong Rajasthani travel planners and highway chauffeurs, <strong>{siteConfig.brandName}</strong> bridges old-world royal hospitality with modern dependability. Over the years, we have hosted thousands of families, honeymooners, photographers and international explorers across every corner of the state.
+              {t('about.p1Prefix')} <strong>{siteConfig.brandName}</strong>{' '}
+              {t('about.p1Suffix')}
             </p>
             <p className="text-sm leading-relaxed text-sandstone-dark/85 sm:text-base">
-              Because we operate our own local network of AC sedans, Innova Crysta SUVs and heritage hotel partnerships, every journey stays personal, flexible and thoughtfully tailored—whether it is a romantic weekend in Udaipur or a ten-day desert expedition ending under the stars in Jaisalmer.
+              {t('about.p2')}
             </p>
             <button
               type="button"
               onClick={() => openEnquiry()}
               className="mt-2 rounded-full bg-maroon px-7 py-3 text-xs font-semibold uppercase tracking-widest text-sandstone transition hover:bg-saffron"
             >
-              Start Planning With Us
+              {t('about.cta')}
             </button>
           </motion.div>
         </div>
 
-        {/* Counters */}
         <div className="mt-16 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
-          {siteConfig.stats.map((stat) => (
+          {siteConfig.stats.map((stat, idx) => (
             <div
               key={stat.label}
               className="rajput-border rounded-2xl bg-white px-4 py-6 text-center shadow-card"
@@ -98,21 +81,20 @@ export default function About() {
                 <AnimatedCounter value={stat.value} suffix={stat.suffix} />
               </p>
               <p className="mt-1 text-xs font-medium uppercase tracking-wider text-maroon-deep/80">
-                {stat.label}
+                {statLabels[idx] || stat.label}
               </p>
             </div>
           ))}
         </div>
 
-        {/* Values */}
         <div className="mt-20">
           <SectionHeading
-            eyebrow="Our Values"
-            title="What Guides Every Journey"
+            eyebrow={t('about.valuesEyebrow')}
+            title={t('about.valuesTitle')}
           />
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {values.map((v) => {
-              const Icon = v.icon;
+            {values.map((v, idx) => {
+              const Icon = valueIcons[idx % valueIcons.length];
               return (
                 <div
                   key={v.title}
