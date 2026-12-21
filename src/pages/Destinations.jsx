@@ -1,0 +1,110 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { FaCalendarAlt, FaClock, FaArrowRight } from 'react-icons/fa';
+import PageBanner from '../components/PageBanner';
+import destinationsData from '../data/destinations.json';
+import { useEnquiry } from '../context/EnquiryContext';
+
+export default function Destinations() {
+  const { openEnquiry } = useEnquiry();
+
+  return (
+    <div className="bg-blockprint min-h-screen">
+      <PageBanner
+        eyebrow="8 Iconic Kingdoms"
+        title="Rajasthan Destinations"
+        subtitle="Explore royal capitals, shimmering lakes, sacred ghats, golden sand dunes and wild tiger sanctuaries across Rajputana."
+        image="/images/mehrangarh-fort.jpg"
+      />
+
+      <section className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 sm:py-20 lg:px-10 3xl:max-w-[1680px]">
+        <div className="space-y-12">
+          {destinationsData.map((dest, idx) => {
+            const reverse = idx % 2 === 1;
+            return (
+              <motion.article
+                key={dest.id}
+                initial={{ opacity: 0, y: 28 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.55 }}
+                className="grid items-center gap-7 rounded-3xl border border-gold/30 bg-white p-4 shadow-card sm:p-6 lg:grid-cols-2 lg:gap-10 lg:p-8"
+              >
+                <div
+                  className={`overflow-hidden border-2 border-gold/40 p-1.5 jharokha-clip ${
+                    reverse ? 'lg:order-2' : ''
+                  }`}
+                >
+                  <div className="overflow-hidden aspect-[16/10] jharokha-clip bg-sandstone-warm">
+                    <img
+                      src={dest.image}
+                      alt={`${dest.name} — ${dest.nickname}`}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+                    />
+                  </div>
+                </div>
+
+                <div className={`space-y-4 ${reverse ? 'lg:order-1' : ''}`}>
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-saffron-dark">
+                    {dest.nickname}
+                  </p>
+                  <h2 className="font-serif text-3xl font-bold text-maroon-deep sm:text-4xl">
+                    {dest.name}
+                  </h2>
+                  <p className="text-sm leading-relaxed text-sandstone-dark/80 sm:text-base">
+                    {dest.description}
+                  </p>
+
+                  <div className="flex flex-wrap gap-5 pt-1 text-xs font-medium text-peacock">
+                    <span className="inline-flex items-center gap-1.5">
+                      <FaCalendarAlt className="text-saffron" /> Best Time: {dest.bestTime}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <FaClock className="text-saffron" /> Ideal Stay: {dest.idealDuration}
+                    </span>
+                  </div>
+
+                  <div>
+                    <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-maroon">
+                      Must-Visit Highlights
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {dest.highlights.map((h) => (
+                        <span
+                          key={h}
+                          className="rounded-full border border-gold/35 bg-sandstone px-3 py-1 text-xs font-medium text-maroon-deep"
+                        >
+                          {h}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap gap-3 pt-2">
+                    <button
+                      type="button"
+                      onClick={() => openEnquiry({ destination: dest.name })}
+                      className="rounded-full bg-saffron px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition hover:bg-saffron-dark"
+                    >
+                      Plan {dest.name} Trip
+                    </button>
+                    <Link
+                      to={`/packages/${dest.relatedPackage}`}
+                      className="inline-flex items-center gap-2 rounded-full border border-maroon/35 px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-maroon-deep transition hover:bg-maroon hover:text-sandstone"
+                    >
+                      Related Package
+                      <FaArrowRight className="h-3 w-3" />
+                    </Link>
+                  </div>
+                </div>
+              </motion.article>
+            );
+          })}
+        </div>
+      </section>
+    </div>
+  );
+}

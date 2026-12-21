@@ -1,0 +1,157 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+    background-color: #fbf5ea;
+    color: #2d1a12;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #e8751a;
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle Rajasthani block-print sandstone texture */
+.bg-blockprint {
+  background-color: #fbf5ea;
+  background-image: url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9A227' fill-opacity='0.075'%3E%3Cpath d='M36 6l6 12-6 12-6-12 6-12zm0 36l6 12-6 12-6-12 6-12zM6 36l12-6 12 6-12 6-12-6zm36 0l12-6 12 6-12 6-12-6z'/%3E%3Ccircle cx='36' cy='36' r='3'/%3E%3Ccircle cx='0' cy='0' r='2'/%3E%3Ccircle cx='72' cy='0' r='2'/%3E%3Ccircle cx='0' cy='72' r='2'/%3E%3Ccircle cx='72' cy='72' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.bg-blockprint-warm {
+  background-color: #f4e8d1;
+  background-image: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%237A1E1E' fill-opacity='0.04'%3E%3Cpath d='M32 4c4 8 8 12 16 16-8 4-12 8-16 16-4-8-8-12-16-16 8-4 12-8 16-16z'/%3E%3Ccircle cx='32' cy='32' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.bg-royal-pattern {
+  background-color: #4d1111;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(232, 117, 26, 0.16), transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(201, 162, 39, 0.14), transparent 45%),
+    url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C9A227' stroke-opacity='0.09' stroke-width='1'%3E%3Cpath d='M40 8 L52 28 L72 40 L52 52 L40 72 L28 52 L8 40 L28 28 Z'/%3E%3Ccircle cx='40' cy='40' r='10'/%3E%3Ccircle cx='40' cy='40' r='3'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Signature Rajasthani Jharokha Arch Crop */
+.jharokha-clip {
+  border-radius: 50% 50% 16px 16px / 34% 34% 16px 16px;
+}
+
+.jharokha-arch-frame {
+  border-radius: 9999px 9999px 14px 14px;
+}
+
+/* Rajput double ornamental border */
+.rajput-border {
+  position: relative;
+  border: 1px solid rgba(201, 162, 39, 0.45);
+}
+
+.rajput-border::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(201, 162, 39, 0.22);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+/* Golden text shimmer */
+.text-gold-gradient {
+  background: linear-gradient(90deg, #e3c35a 0%, #fff0b3 50%, #c9a227 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Custom Ken Burns slow zoom animation */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.1) translate3d(-1.2%, -0.8%, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 9s ease-out forwards;
+}
+
+/* Drifting desert dust / gold particles */
+@keyframes driftParticle {
+  0% {
+    transform: translateY(0px) translateX(0px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(-110px) translateX(28px);
+    opacity: 0;
+  }
+}
+
+.particle-drift {
+  animation: driftParticle linear infinite;
+}
+
+/* Gentle lantern sway */
+@keyframes lanternSway {
+  0%, 100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+.animate-lantern {
+  transform-origin: top center;
+  animation: lanternSway 5s ease-in-out infinite;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f4e8d1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #e8751a, #7a1e1e);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7a1e1e;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns,
+  .particle-drift,
+  .animate-lantern {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

@@ -1,0 +1,90 @@
+[
+  {
+    "id": "jaipur",
+    "name": "Jaipur",
+    "nickname": "The Pink City",
+    "image": "/images/hawa-mahal.jpg",
+    "bestTime": "Oct – Mar",
+    "idealDuration": "2 – 3 Days",
+    "description": "Rajasthan’s royal capital radiates terracotta warmth, grand hilltop fortresses, mirror-work palaces and bustling gemstone bazaars.",
+    "highlights": ["Hawa Mahal", "Amber Fort", "City Palace", "Jantar Mantar", "Nahargarh Sunset"],
+    "relatedPackage": "jaipur-udaipur-jodhpur-5-days"
+  },
+  {
+    "id": "udaipur",
+    "name": "Udaipur",
+    "nickname": "City of Lakes",
+    "image": "/images/city-palace-udaipur.jpg",
+    "bestTime": "Sep – Mar",
+    "idealDuration": "2 – 3 Days",
+    "description": "Cradled by the Aravalli hills, Udaipur enchants with marble palaces floating on tranquil waters, romantic rooftops and timeless Mewar charm.",
+    "highlights": ["City Palace", "Lake Pichola", "Jagdish Temple", "Saheliyon-ki-Bari", "Monsoon Palace"],
+    "relatedPackage": "udaipur-weekend-3-days"
+  },
+  {
+    "id": "jodhpur",
+    "name": "Jodhpur",
+    "nickname": "The Blue City",
+    "image": "/images/mehrangarh-fort.jpg",
+    "bestTime": "Oct – Mar",
+    "idealDuration": "2 Days",
+    "description": "Crowned by the mighty Mehrangarh Fort, Jodhpur dazzles with indigo-painted lanes, aromatic spice markets and proud Marwar heritage.",
+    "highlights": ["Mehrangarh Fort", "Jaswant Thada", "Blue City Lanes", "Clock Tower Market", "Umaid Bhawan"],
+    "relatedPackage": "jaipur-udaipur-jodhpur-5-days"
+  },
+  {
+    "id": "jaisalmer",
+    "name": "Jaisalmer",
+    "nickname": "The Golden City",
+    "image": "/images/jaisalmer-fort.jpg",
+    "bestTime": "Nov – Feb",
+    "idealDuration": "2 – 3 Days",
+    "description": "Rising like a mirage from the Thar Desert, Jaisalmer captivates with honey-gold sandstone bastions, sunset camel trails and starlit desert camps.",
+    "highlights": ["Jaisalmer Fort", "Sam Sand Dunes", "Patwon Ki Haveli", "Gadisar Lake", "Kuldhara Village"],
+    "relatedPackage": "jaisalmer-camel-safari-3-days"
+  },
+  {
+    "id": "pushkar",
+    "name": "Pushkar",
+    "nickname": "The Sacred Lake Town",
+    "image": "/images/pushkar-lake.jpg",
+    "bestTime": "Oct – Mar",
+    "idealDuration": "1 – 2 Days",
+    "description": "A serene oasis of whitewashed ghats, sacred evening lamps, rose gardens and spiritual calm nestled beside ancient hills.",
+    "highlights": ["Pushkar Lake Ghats", "Brahma Temple", "Savitri Hill Ropeway", "Evening Aarti", "Bazaar Cafés"],
+    "relatedPackage": "rajasthan-highlights-7-days"
+  },
+  {
+    "id": "mount-abu",
+    "name": "Mount Abu",
+    "nickname": "Rajasthan’s Hill Retreat",
+    "image": "/images/mount-abu.jpg",
+    "bestTime": "Oct – Jun",
+    "idealDuration": "2 Days",
+    "description": "Rajasthan’s only hill station offers cool pine-scented air, glassy Nakki Lake sunsets and exquisitely carved marble Dilwara Temples.",
+    "highlights": ["Nakki Lake", "Dilwara Jain Temples", "Sunset Point", "Guru Shikhar", "Toad Rock"],
+    "relatedPackage": "royal-rajasthan-10-days"
+  },
+  {
+    "id": "ranthambore",
+    "name": "Ranthambore",
+    "nickname": "Land of the Royal Tiger",
+    "image": "/images/ranthambore-tiger.jpg",
+    "bestTime": "Oct – Jun",
+    "idealDuration": "2 Days",
+    "description": "One of India’s premier tiger reserves where ancient fort ruins, tranquil lotus lakes and wild jungle tracks create unforgettable safari moments.",
+    "highlights": ["Jungle Tiger Safari", "Ranthambore Fort", "Padam Talao", "Trinetra Ganesh Temple", "Bird Watching"],
+    "relatedPackage": "ranthambore-wildlife-3-days"
+  },
+  {
+    "id": "bikaner",
+    "name": "Bikaner",
+    "nickname": "Camel Country",
+    "image": "/images/bikaner-junagarh.jpg",
+    "bestTime": "Nov – Feb",
+    "idealDuration": "1 – 2 Days",
+    "description": "Famed for ornate red-sandstone Junagarh Fort, royal camel heritage, intricate merchant havelis and irresistible savoury snacks.",
+    "highlights": ["Junagarh Fort", "Rampuria Havelis", "Camel Research Farm", "Lalgarh Palace", "Local Food Walk"],
+    "relatedPackage": "desert-safari-8-days"
+  }
+]

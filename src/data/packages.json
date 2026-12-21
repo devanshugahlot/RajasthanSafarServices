@@ -1,0 +1,414 @@
+[
+  {
+    "id": "jaipur-udaipur-jodhpur-5-days",
+    "slug": "jaipur-udaipur-jodhpur-5-days",
+    "title": "5 Days Jaipur, Jodhpur & Udaipur",
+    "subtitle": "Three royal jewels connected by scenic Aravalli highways.",
+    "durationLabel": "5 Days / 4 Nights",
+    "days": 5,
+    "nights": 4,
+    "durationBucket": "1-5",
+    "pricePerPerson": 18500,
+    "priceFormatted": "₹18,500",
+    "cities": ["Jaipur", "Jodhpur", "Udaipur"],
+    "bestSeason": "Oct – Mar",
+    "category": "Classic Heritage",
+    "featured": true,
+    "image": "/images/amber-fort.jpg",
+    "gallery": [
+      "/images/amber-fort.jpg",
+      "/images/hawa-mahal.jpg",
+      "/images/mehrangarh-fort.jpg",
+      "/images/city-palace-udaipur.jpg"
+    ],
+    "highlights": [
+      "Sunrise visit to Hawa Mahal & Amber Fort",
+      "Mehrangarh Fort & Blue City lanes walk",
+      "Sunset boat ride across Lake Pichola",
+      "Private AC car with experienced driver"
+    ],
+    "overview": "Experience the essence of Rajputana in five unforgettable days. Journey from the pink palaces of Jaipur through the towering blue citadel of Jodhpur to the tranquil lakeside majesty of Udaipur—all in a comfortable private AC vehicle.",
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Arrival in Jaipur & Evening Bazaar",
+        "description": "Warm welcome at Jaipur Airport or Railway Station by your private chauffeur. Check in to your heritage hotel, pause at Hawa Mahal for golden-hour photos and enjoy a relaxed stroll through Johari Bazaar."
+      },
+      {
+        "day": 2,
+        "title": "Jaipur Royal Forts & Palaces",
+        "description": "Explore Amber Fort overlooking Maota Lake, City Palace museum, Jantar Mantar observatory and Jal Mahal. Optional traditional dinner with Rajasthani folk music."
+      },
+      {
+        "day": 3,
+        "title": "Jaipur to Jodhpur — The Blue City",
+        "description": "Scenic drive to Jodhpur. Visit the dramatic cliffside Mehrangarh Fort, serene marble Jaswant Thada and vibrant Clock Tower spice market."
+      },
+      {
+        "day": 4,
+        "title": "Jodhpur to Udaipur via Ranakpur",
+        "description": "Drive southward through the Aravalli hills with a memorable stop at the intricately carved Ranakpur Jain Temples. Reach Udaipur before sunset for a serene Lake Pichola boat cruise."
+      },
+      {
+        "day": 5,
+        "title": "Udaipur Sightseeing & Departure",
+        "description": "Discover City Palace Udaipur, Jagdish Temple and Saheliyon-ki-Bari gardens before a smooth transfer to Udaipur Airport or Railway Station."
+      }
+    ],
+    "inclusions": [
+      "4 nights accommodation in curated heritage/boutique hotels with breakfast",
+      "Private AC vehicle with professional chauffeur for all transfers & sightseeing",
+      "Sunset shared boat ride on Lake Pichola",
+      "All fuel, driver allowances, toll taxes and parking charges",
+      "24/7 WhatsApp trip coordination"
+    ],
+    "exclusions": [
+      "Airfare or train tickets",
+      "Monument entry tickets & camera fees",
+      "Lunch, dinner and personal expenses",
+      "Optional licensed local guides"
+    ]
+  },
+  {
+    "id": "rajasthan-highlights-7-days",
+    "slug": "rajasthan-highlights-7-days",
+    "title": "7 Days Rajasthan Highlights",
+    "subtitle": "Palaces, sacred lakes, desert dunes and unforgettable local flavors.",
+    "durationLabel": "7 Days / 6 Nights",
+    "days": 7,
+    "nights": 6,
+    "durationBucket": "6-10",
+    "pricePerPerson": 24900,
+    "priceFormatted": "₹24,900",
+    "cities": ["Jaipur", "Pushkar", "Jodhpur", "Jaisalmer"],
+    "bestSeason": "Oct – Mar",
+    "category": "Bestseller",
+    "featured": true,
+    "image": "/images/jaisalmer-fort.jpg",
+    "gallery": [
+      "/images/jaisalmer-fort.jpg",
+      "/images/hawa-mahal.jpg",
+      "/images/pushkar-lake.jpg",
+      "/images/sam-sand-dunes.jpg"
+    ],
+    "highlights": [
+      "Pushkar sacred lake evening aarti",
+      "Golden Jaisalmer Fort & carved havelis",
+      "Overnight luxury desert camp with folk dance",
+      "Sunset camel ride at Sam Sand Dunes"
+    ],
+    "overview": "Our most-requested week-long circuit blends royal capitals, spiritual lakes and Thar Desert magic. Ideal for first-time visitors wanting rich variety without rushing from place to place.",
+    "itinerary": [
+      { "day": 1, "title": "Welcome to Jaipur", "description": "Airport pickup, hotel check-in, Hawa Mahal facade viewing and vibrant evening at Bapu Bazaar." },
+      { "day": 2, "title": "Amber Fort & Pink City Icons", "description": "Full-day Jaipur exploration covering Amber Fort, Nahargarh viewpoint, City Palace and Jantar Mantar." },
+      { "day": 3, "title": "Jaipur to Sacred Pushkar", "description": "Short drive to Pushkar. Visit Brahma Temple, walk the serene lake ghats and witness soothing evening lamps." },
+      { "day": 4, "title": "Pushkar to Jodhpur", "description": "Head into Marwar to explore Mehrangarh Fort, Umaid Bhawan exterior and the blue lanes of old Jodhpur." },
+      { "day": 5, "title": "Jodhpur to Jaisalmer Golden City", "description": "Journey across desert vistas to Jaisalmer. Relax at Gadisar Lake at sunset overlooking sandstone pavilions." },
+      { "day": 6, "title": "Jaisalmer Fort & Sam Sand Dunes Camp", "description": "Morning tour of Sonar Quila and Patwon Ki Haveli. Afternoon transfer to Sam Sand Dunes for camel safari, Ghoomar folk dance, dinner and stargazing." },
+      { "day": 7, "title": "Jaisalmer Departure", "description": "Breakfast at camp followed by transfer to Jaisalmer Airport, Railway Station or Jodhpur." }
+    ],
+    "inclusions": [
+      "5 nights heritage hotel + 1 night luxury Swiss desert tent",
+      "Daily breakfast + desert camp cultural dinner",
+      "Camel safari at Sam Sand Dunes",
+      "Private AC car with experienced driver throughout",
+      "All tolls, parking, fuel and driver allowance"
+    ],
+    "exclusions": [
+      "Flights or train tickets",
+      "Monument entry tickets & jeep dune bashing (optional)",
+      "Personal expenses & tipping",
+      "Unmentioned meals"
+    ]
+  },
+  {
+    "id": "desert-safari-8-days",
+    "slug": "desert-safari-8-days",
+    "title": "8 Days Royal Desert Safari",
+    "subtitle": "Deep into the golden heart of Thar: Bikaner, Jaisalmer & Jodhpur.",
+    "durationLabel": "8 Days / 7 Nights",
+    "days": 8,
+    "nights": 7,
+    "durationBucket": "6-10",
+    "pricePerPerson": 27500,
+    "priceFormatted": "₹27,500",
+    "cities": ["Jaipur", "Bikaner", "Jaisalmer", "Jodhpur"],
+    "bestSeason": "Nov – Feb",
+    "category": "Desert Expedition",
+    "featured": true,
+    "image": "/images/sam-sand-dunes.jpg",
+    "gallery": [
+      "/images/sam-sand-dunes.jpg",
+      "/images/desert-sunset-camp.jpg",
+      "/images/bikaner-junagarh.jpg",
+      "/images/jaisalmer-fort.jpg"
+    ],
+    "highlights": [
+      "Junagarh Fort carved red sandstone courtyards",
+      "Camel caravan across Sam Sand Dunes",
+      "Starlit luxury desert tent with bonfire",
+      "Cultural folk music & Kalbelia dance show"
+    ],
+    "overview": "Crafted for travellers who dream of endless dunes, ancient caravan towns and glowing sandstone fortresses. Savour traditional Marwari hospitality, star-filled desert nights and serene offbeat highways.",
+    "itinerary": [
+      { "day": 1, "title": "Jaipur Arrival", "description": "Pick-up and relaxed afternoon exploring local pink-city lanes and masala chai cafés." },
+      { "day": 2, "title": "Jaipur Royal Heritage", "description": "Visit Amber Fort, City Palace, Jantar Mantar and Albert Hall Museum." },
+      { "day": 3, "title": "Jaipur to Bikaner", "description": "Drive to the desert kingdom of Bikaner. Evening visit to ornate Junagarh Fort and heritage sweet shops." },
+      { "day": 4, "title": "Bikaner to Jaisalmer", "description": "Cross sweeping desert plains to reach golden Jaisalmer by evening." },
+      { "day": 5, "title": "Jaisalmer Citadel & Havelis", "description": "Explore Jaisalmer Fort, Nathmal Ki Haveli, Patwon Ki Haveli and tranquil Gadisar Lake." },
+      { "day": 6, "title": "Thar Desert Safari & Camp Night", "description": "Drive to Sam Sand Dunes for sunset camel safari, Kalbelia folk performance and traditional dinner under the stars." },
+      { "day": 7, "title": "Jaisalmer to Jodhpur", "description": "Morning departure to Jodhpur. Evening visit to Mehrangarh Fort viewpoints and bustling Sardar Market." },
+      { "day": 8, "title": "Jodhpur Departure", "description": "Breakfast and smooth drop-off at Jodhpur Airport or Railway Station." }
+    ],
+    "inclusions": [
+      "6 nights boutique/heritage hotels + 1 night desert camp",
+      "Daily breakfast & desert camp dinner",
+      "Sunset camel safari & folk dance evening",
+      "Private AC vehicle & chauffeur for all 8 days",
+      "Fuel, tolls, parking & 24/7 assistance"
+    ],
+    "exclusions": [
+      "Air/rail tickets",
+      "Monument tickets & safari permit upgrades",
+      "Meals not listed",
+      "Personal expenses"
+    ]
+  },
+  {
+    "id": "royal-rajasthan-10-days",
+    "slug": "royal-rajasthan-10-days",
+    "title": "10 Days Royal Rajasthan Grand Tour",
+    "subtitle": "Our signature all-in-one journey through palaces, lakes, dunes & hills.",
+    "durationLabel": "10 Days / 9 Nights",
+    "days": 10,
+    "nights": 9,
+    "durationBucket": "10+",
+    "pricePerPerson": 36900,
+    "priceFormatted": "₹36,900",
+    "cities": ["Jaipur", "Pushkar", "Jodhpur", "Jaisalmer", "Udaipur"],
+    "bestSeason": "Oct – Mar",
+    "category": "Signature Grand",
+    "featured": true,
+    "image": "/images/city-palace-udaipur.jpg",
+    "gallery": [
+      "/images/city-palace-udaipur.jpg",
+      "/images/lake-pichola-sunset.jpg",
+      "/images/amber-fort.jpg",
+      "/images/mehrangarh-fort.jpg"
+    ],
+    "highlights": [
+      "Complete circuit of Rajasthan’s five iconic cities",
+      "Private heritage fort & haveli tours",
+      "Lake Pichola sunset cruise & Sam Dunes camp",
+      "Dedicated chauffeur from start to finish"
+    ],
+    "overview": "Our crown-jewel ten-day journey showcases the full rainbow of Rajasthan—the pink grandeur of Jaipur, sacred ghats of Pushkar, cobalt charm of Jodhpur, golden dunes of Jaisalmer and dreamy white palaces of Udaipur.",
+    "itinerary": [
+      { "day": 1, "title": "Arrive in Jaipur", "description": "Royal welcome and evening visit to Hawa Mahal and Johari Bazaar." },
+      { "day": 2, "title": "Jaipur Forts & Palaces", "description": "Amber Fort, Jaigarh Fort viewpoint, Jal Mahal, City Palace and Jantar Mantar." },
+      { "day": 3, "title": "Jaipur to Pushkar", "description": "Travel to Pushkar, visit Brahma Temple and enjoy evening lamps along the sacred ghats." },
+      { "day": 4, "title": "Pushkar to Jodhpur", "description": "Drive to the Blue City and explore Clock Tower Market and Umaid Bhawan viewpoints." },
+      { "day": 5, "title": "Jodhpur Fort & Heritage Walk", "description": "Tour magnificent Mehrangarh Fort, Jaswant Thada and Mandore Gardens." },
+      { "day": 6, "title": "Jodhpur to Jaisalmer", "description": "Scenic desert drive to Jaisalmer with evening relaxation at Gadisar Lake." },
+      { "day": 7, "title": "Jaisalmer Fort & Desert Camp", "description": "Explore living Sonar Quila & havelis, then experience sunset camel safari and folk evening at Sam Dunes." },
+      { "day": 8, "title": "Jaisalmer to Udaipur", "description": "Comfortable scenic journey south into the lush lakes and hills of Mewar." },
+      { "day": 9, "title": "Udaipur Palaces & Boat Cruise", "description": "City Palace Udaipur, Jagdish Temple, Saheliyon-ki-Bari and twilight boat ride across Lake Pichola." },
+      { "day": 10, "title": "Departure from Udaipur", "description": "Relaxed breakfast followed by private airport or station transfer." }
+    ],
+    "inclusions": [
+      "8 nights heritage hotels + 1 night luxury desert tent",
+      "Daily breakfast + desert camp cultural dinner",
+      "Lake Pichola boat ride & Sam Dunes camel safari",
+      "Private AC car with vetted highway chauffeur",
+      "All tolls, fuel, parking & driver allowance"
+    ],
+    "exclusions": [
+      "Domestic/international flights",
+      "Entry tickets to monuments",
+      "Personal expenses & travel insurance",
+      "Unlisted meals"
+    ]
+  },
+  {
+    "id": "golden-triangle-5-days",
+    "slug": "golden-triangle-5-days",
+    "title": "Golden Triangle 5 Days",
+    "subtitle": "Delhi, Agra & Jaipur — India’s most iconic cultural trio.",
+    "durationLabel": "5 Days / 4 Nights",
+    "days": 5,
+    "nights": 4,
+    "durationBucket": "1-5",
+    "pricePerPerson": 17900,
+    "priceFormatted": "₹17,900",
+    "cities": ["Delhi", "Agra", "Jaipur"],
+    "bestSeason": "Oct – Mar",
+    "category": "Iconic Classic",
+    "featured": true,
+    "image": "/images/hawa-mahal.jpg",
+    "gallery": [
+      "/images/hawa-mahal.jpg",
+      "/images/amber-fort.jpg",
+      "/images/rajasthani-folk-dance.jpg"
+    ],
+    "highlights": [
+      "Seamless Delhi–Agra–Jaipur private highway route",
+      "Sunrise Taj Mahal & grand Agra Fort",
+      "Amber Fort, Hawa Mahal & Fatehpur Sikri",
+      "Flexible pickup from Delhi Airport"
+    ],
+    "overview": "Perfect for first-time travellers to North India with limited days. Seamlessly connect historic Delhi, timeless marble romance in Agra and vibrant royal splendour in Jaipur with a private chauffeur throughout.",
+    "itinerary": [
+      { "day": 1, "title": "Delhi City Highlights", "description": "Explore India Gate, Humayun’s Tomb, Qutub Minar and Old Delhi heritage streets." },
+      { "day": 2, "title": "Delhi to Agra", "description": "Smooth expressway drive to Agra. Visit Agra Fort and catch golden sunset views from Mehtab Bagh." },
+      { "day": 3, "title": "Taj Mahal & Drive to Jaipur", "description": "Magical sunrise visit to the Taj Mahal followed by Fatehpur Sikri en route to the Pink City, Jaipur." },
+      { "day": 4, "title": "Jaipur Royal Sightseeing", "description": "Discover Amber Fort, Hawa Mahal, City Palace, Jantar Mantar and colourful textile bazaars." },
+      { "day": 5, "title": "Jaipur to Delhi Departure", "description": "Morning leisure time and comfortable private transfer back to Delhi Airport (or Jaipur drop)." }
+    ],
+    "inclusions": [
+      "4 nights 3/4-star hotel stays with breakfast",
+      "Private AC car with chauffeur for the entire loop",
+      "All interstate permits, tolls, fuel & parking",
+      "24/7 trip assistance"
+    ],
+    "exclusions": [
+      "Flights or train tickets",
+      "Monument entry tickets & guide fees",
+      "Lunches, dinners & personal shopping"
+    ]
+  },
+  {
+    "id": "udaipur-weekend-3-days",
+    "slug": "udaipur-weekend-3-days",
+    "title": "Udaipur Royal Weekend",
+    "subtitle": "Three serene days of marble palaces, shimmering lakes & candlelight.",
+    "durationLabel": "3 Days / 2 Nights",
+    "days": 3,
+    "nights": 2,
+    "durationBucket": "1-5",
+    "pricePerPerson": 11500,
+    "priceFormatted": "₹11,500",
+    "cities": ["Udaipur"],
+    "bestSeason": "Sep – Mar",
+    "category": "Romantic Escape",
+    "featured": true,
+    "image": "/images/lake-pichola-sunset.jpg",
+    "gallery": [
+      "/images/lake-pichola-sunset.jpg",
+      "/images/city-palace-udaipur.jpg",
+      "/images/mount-abu.jpg"
+    ],
+    "highlights": [
+      "Lakeside heritage stay in Udaipur",
+      "Sunset boat cruise on Lake Pichola",
+      "Bagore Ki Haveli cultural folk show",
+      "Monsoon Palace panoramic hill sunset"
+    ],
+    "overview": "Unwind in the Venice of the East. Ideal for couples, honeymooners and quick luxury getaways seeking calm waters, rooftop dining and effortless private sightseeing.",
+    "itinerary": [
+      { "day": 1, "title": "Arrival & Twilight Boat Ride", "description": "Arrive in Udaipur, settle into your lakeside haveli, then enjoy a romantic boat cruise across Lake Pichola and cultural dance at Bagore Ki Haveli." },
+      { "day": 2, "title": "Palaces, Gardens & Hill Views", "description": "Visit grand City Palace Udaipur, Jagdish Temple, Saheliyon-ki-Bari and watch the sun dip behind Aravalli peaks from Sajjangarh Monsoon Palace." },
+      { "day": 3, "title": "Old City Morning & Departure", "description": "Leisurely coffee by Fateh Sagar Lake, souvenir shopping and private drop-off at airport or station." }
+    ],
+    "inclusions": [
+      "2 nights boutique heritage stay with breakfast",
+      "Private AC car with driver for all transfers & sightseeing",
+      "Lake Pichola shared sunset boat ride",
+      "All tolls, fuel & parking"
+    ],
+    "exclusions": [
+      "Travel to/from Udaipur",
+      "Entry tickets & candlelit rooftop dinners",
+      "Personal expenses"
+    ]
+  },
+  {
+    "id": "ranthambore-wildlife-3-days",
+    "slug": "ranthambore-wildlife-3-days",
+    "title": "Ranthambore Wildlife 3 Days",
+    "subtitle": "Track the Royal Bengal Tiger amidst ancient Rajput fortress ruins.",
+    "durationLabel": "3 Days / 2 Nights",
+    "days": 3,
+    "nights": 2,
+    "durationBucket": "1-5",
+    "pricePerPerson": 13900,
+    "priceFormatted": "₹13,900",
+    "cities": ["Jaipur", "Ranthambore"],
+    "bestSeason": "Oct – Jun",
+    "category": "Wildlife Safari",
+    "featured": false,
+    "image": "/images/ranthambore-tiger.jpg",
+    "gallery": [
+      "/images/ranthambore-tiger.jpg",
+      "/images/amber-fort.jpg"
+    ],
+    "highlights": [
+      "2 guided jungle safaris (Gypsy or Canter)",
+      "UNESCO Ranthambore Fort viewpoint visit",
+      "Comfortable jungle resort stay with all meals",
+      "Smooth pickup & drop from Jaipur"
+    ],
+    "overview": "Pair royal history with thrilling wildlife photography. Venture deep into Ranthambore’s dry deciduous valleys and lotus lakes for a chance to spot the majestic Royal Bengal Tiger in its natural kingdom.",
+    "itinerary": [
+      { "day": 1, "title": "Jaipur to Ranthambore Jungle Resort", "description": "Private drive from Jaipur to Sawai Madhopur. Check in to your serene resort and enjoy an afternoon safari into core wildlife zones." },
+      { "day": 2, "title": "Morning Safari & Ranthambore Fort", "description": "Early-morning jungle drive in soft golden mist, relaxed lunch at the resort and afternoon ascent to historic Ranthambore Fort overlooking Padam Talao." },
+      { "day": 3, "title": "Breakfast & Return to Jaipur", "description": "Calm morning surrounded by nature followed by comfortable transfer back to Jaipur." }
+    ],
+    "inclusions": [
+      "2 nights jungle resort with breakfast, lunch & dinner",
+      "2 shared Canter safaris with forest naturalist",
+      "Private AC round-trip transfer from Jaipur",
+      "All tolls, fuel and driver allowance"
+    ],
+    "exclusions": [
+      "Private Gypsy upgrade difference",
+      "Personal camera/video fees",
+      "Flights/trains to Jaipur"
+    ]
+  },
+  {
+    "id": "jaisalmer-camel-safari-3-days",
+    "slug": "jaisalmer-camel-safari-3-days",
+    "title": "Jaisalmer Camel Safari 3 Days",
+    "subtitle": "Golden citadels, sunset sand dunes, folk music & starry desert skies.",
+    "durationLabel": "3 Days / 2 Nights",
+    "days": 3,
+    "nights": 2,
+    "durationBucket": "1-5",
+    "pricePerPerson": 12400,
+    "priceFormatted": "₹12,400",
+    "cities": ["Jaisalmer"],
+    "bestSeason": "Oct – Mar",
+    "category": "Desert Escape",
+    "featured": false,
+    "image": "/images/desert-sunset-camp.jpg",
+    "gallery": [
+      "/images/desert-sunset-camp.jpg",
+      "/images/sam-sand-dunes.jpg",
+      "/images/jaisalmer-fort.jpg",
+      "/images/rajasthani-folk-dance.jpg"
+    ],
+    "highlights": [
+      "Living Jaisalmer Fort & Patwon Ki Haveli",
+      "Sunset camel ride across Sam Sand Dunes",
+      "Traditional Kalbelia dance & bonfire dinner",
+      "Luxury Swiss tent under Milky Way skies"
+    ],
+    "overview": "A short, soul-stirring escape into the Thar Desert. Spend one day amidst golden carved balconies inside Sonar Quila and the next beneath lantern-lit desert canopies to the rhythm of folk dholak drums.",
+    "itinerary": [
+      { "day": 1, "title": "Arrival & Golden Fort Walk", "description": "Transfer from Jaisalmer Station/Airport. Discover the living lanes of Jaisalmer Fort, Jain Temples, Patwon Ki Haveli and sunset reflections at Gadisar Lake." },
+      { "day": 2, "title": "Kuldhara & Sam Sand Dunes Camp", "description": "Visit enigmatic Kuldhara village before heading to Sam Sand Dunes. Enjoy a golden sunset camel ride, folk dance evening, bonfire and royal Rajasthani dinner." },
+      { "day": 3, "title": "Desert Sunrise & Departure", "description": "Wake up to serene desert sunrise tea, breakfast at camp and private drop-off in Jaisalmer." }
+    ],
+    "inclusions": [
+      "1 night heritage city hotel + 1 night luxury desert tent",
+      "Daily breakfast + cultural camp dinner",
+      "Sunset camel ride & folk dance evening",
+      "Private AC vehicle for all local transfers"
+    ],
+    "exclusions": [
+      "Train or flight fares",
+      "Optional desert jeep safari",
+      "Personal expenses & lunches"
+    ]
+  }
+]
