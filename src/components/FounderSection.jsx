@@ -40,8 +40,9 @@ export default function FounderSection() {
 
   return (
     <section
+      id="founder"
       aria-label={t('founder.eyebrow')}
-      className="relative border-y border-gold/30 bg-[#F7ECDD] py-14 sm:py-20 lg:py-24 overflow-hidden"
+      className="relative border-y border-gold/30 bg-white py-14 sm:py-20 lg:py-24 overflow-hidden"
     >
       {/* Subtle decorative corner motif */}
       <div

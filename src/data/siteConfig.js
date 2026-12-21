@@ -56,13 +56,13 @@ export const siteConfig = {
       'नमस्ते अंकुश जी, मैं राजस्थान की यात्रा की योजना बना रहा/रही हूँ और मुझे थोड़ी सहायता चाहिए।',
   },
 
-  // ---- CONTACT PLACEHOLDERS (UPDATE BEFORE LAUNCH) ----
-  phoneDisplay: '+91 XXXXX XXXXX',
-  phoneHref: 'tel:+91XXXXXXXXXX',
-  whatsappNumber: '91XXXXXXXXXX', // Country code + number, digits only
+  // ---- CONTACT DETAILS ----
+  phoneDisplay: '+91 63753 09230',
+  phoneHref: 'tel:+916375309230',
+  whatsappNumber: '916375309230', // Country code + number, digits only
   whatsappDefaultMessage:
     'Namaste Rajasthan Safar Services! I would like to plan a Rajasthan trip. Please share details and a personalised quote.',
-  email: 'info@rajsthansafarservices.com',
+  email: 'rajsthansafarservices@gmail.com',
   address: '14 Heritage Plaza, MI Road, Near Panch Batti, Jaipur, Rajasthan 302001',
   workingHours: 'Open Daily: 8:00 AM – 10:00 PM IST (24/7 On-Trip Support)',
 

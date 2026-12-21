@@ -33,7 +33,7 @@ export default function Footer() {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
           <div className="space-y-4">
-            <Logo variant="navbar" heightClass="h-[56px] sm:h-[66px]" />
+            <Logo variant="dark" heightClass="h-[58px] sm:h-[68px]" />
             <p className="font-accent text-lg italic text-gold-light">
               “{t('footer.tagline')}”
             </p>

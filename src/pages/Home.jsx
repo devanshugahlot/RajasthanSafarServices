@@ -130,9 +130,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 2B. MEET THE FOUNDER SECTION */}
-      <FounderSection />
-
       {/* 3. POPULAR PACKAGES (6 CARDS) */}
       <section className="bg-blockprint-warm border-y border-gold/25 py-16 sm:py-24">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-10 3xl:max-w-[1680px]">
@@ -379,7 +376,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 8. FAQ ACCORDION (5 QUESTIONS) */}
+      {/* 8. MEET THE FOUNDER SECTION */}
+      <FounderSection />
+
+      {/* 9. FAQ ACCORDION (5 QUESTIONS) */}
       <section className="py-16 sm:py-24">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <SectionHeading

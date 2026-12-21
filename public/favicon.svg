@@ -1,59 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="RSS Crown Icon">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Rajasthan Safar Services Icon">
   <defs>
+    <linearGradient id="fi-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#FBF3E0" />
+    </linearGradient>
     <linearGradient id="fi-gold" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#F6D365" />
       <stop offset="50%" stop-color="#C9A227" />
       <stop offset="100%" stop-color="#8A6A12" />
     </linearGradient>
-    <linearGradient id="fi-crimson" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#D11922" />
-      <stop offset="55%" stop-color="#B3121B" />
+    <linearGradient id="fi-maroon" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#B3121B" />
       <stop offset="100%" stop-color="#7A0A0F" />
     </linearGradient>
   </defs>
-  <rect width="256" height="256" rx="44" fill="#FFFFFF" />
-  <rect x="6" y="6" width="244" height="244" rx="38" fill="none" stroke="url(#fi-gold)" stroke-width="4" />
-  <!-- 5-point Golden Crown -->
-  <g transform="translate(36,22) rotate(-8 90 50)">
-    <path
-      d="M22 86 L12 28 L52 54 L90 10 L128 54 L168 28 L158 86 Q90 98 22 86 Z"
-      fill="url(#fi-gold)"
-      stroke="#8A6A12"
-      stroke-width="2.5"
-      stroke-linejoin="round"
-    />
-    <circle cx="12" cy="24" r="8" fill="url(#fi-gold)" stroke="#8A6A12" stroke-width="2" />
-    <circle cx="52" cy="48" r="5" fill="#F6D365" stroke="#8A6A12" stroke-width="1.5" />
-    <circle cx="90" cy="8" r="9.5" fill="url(#fi-gold)" stroke="#8A6A12" stroke-width="2" />
-    <circle cx="128" cy="48" r="5" fill="#F6D365" stroke="#8A6A12" stroke-width="1.5" />
-    <circle cx="168" cy="24" r="8" fill="url(#fi-gold)" stroke="#8A6A12" stroke-width="2" />
-    <circle cx="90" cy="68" r="6" fill="#B3121B" stroke="#F6D365" stroke-width="1.8" />
-  </g>
-  <!-- Bold Italic RSS -->
-  <text
-    x="128"
-    y="188"
-    text-anchor="middle"
-    font-family="Montserrat, Poppins, Arial Black, sans-serif"
-    font-size="92"
-    font-weight="900"
-    font-style="italic"
-    letter-spacing="-3"
-    transform="skewX(-7) translate(18,0)"
-    fill="url(#fi-crimson)"
-    stroke="#FFFFFF"
-    stroke-width="5"
-    paint-order="stroke fill"
-  >
-    RSS
-  </text>
-  <!-- Maroon/Gold swoosh -->
-  <path
-    d="M28 206 C86 228 172 222 232 194 C172 214 90 216 38 196 Z"
-    fill="url(#fi-gold)"
-  />
-  <path
-    d="M36 216 C92 236 172 230 228 204 C176 222 98 226 44 210 Z"
-    fill="#7A0A0F"
-  />
+  <rect width="256" height="256" rx="48" fill="url(#fi-bg)" />
+  <rect x="7" y="7" width="242" height="242" rx="42" fill="none" stroke="url(#fi-gold)" stroke-width="4.5" />
+  <rect x="14" y="14" width="228" height="228" rx="36" fill="none" stroke="url(#fi-gold)" stroke-width="1.5" opacity="0.7" />
+  <path d="M2 14 C28 6 78 6 114 12 C152 18 172 44 168 78 C164 110 138 128 96 132 L144 182 C158 194 170 200 180 202 C164 212 136 210 112 194 L46 128 C34 116 28 110 28 106 C30 100 42 98 76 98 C114 98 134 86 134 66 C134 46 114 34 78 34 C46 34 26 36 16 26 C8 20 4 16 2 14 Z" transform="translate(46, 36) scale(0.92)" fill="url(#fi-maroon)" stroke="url(#fi-gold)" stroke-width="3.5" stroke-linejoin="round" />
 </svg>

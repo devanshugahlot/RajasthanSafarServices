@@ -60,8 +60,8 @@ export default function Header() {
         <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-4 sm:px-6 lg:px-10 3xl:max-w-[1680px]">
           <Link to="/" className="shrink-0 focus:outline-none" aria-label={`${siteConfig.brandName} Home`}>
             <Logo
-              variant="navbar"
-              heightClass="h-[44px] xs:h-[48px] sm:h-[58px] lg:h-[56px] xl:h-[66px] 3xl:h-[74px]"
+              variant="dark"
+              heightClass="h-[46px] xs:h-[52px] sm:h-[60px] lg:h-[62px] xl:h-[68px]"
             />
           </Link>
 
@@ -152,7 +152,7 @@ export default function Header() {
               aria-label="Mobile menu"
             >
               <div className="flex items-center justify-between gap-2 border-b border-gold/25 px-4 py-4">
-                <Logo variant="navbar" heightClass="h-[46px]" />
+                <Logo variant="dark" heightClass="h-[48px]" />
                 <button
                   type="button"
                   onClick={() => setDrawerOpen(false)}
