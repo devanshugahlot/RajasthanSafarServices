@@ -12,7 +12,7 @@ export const siteConfig = {
   subName: 'SAFAR SERVICES',
   tagline: 'Journey Through the Land of Kings',
   domain: 'rajsthansafarservices.com',
-  foundedYear: 2012,
+  foundedYear: 2010,
 
   // ---- PRICE VISIBILITY FLAG ----
   // Set to true to show package prices and car rental rates across the site.

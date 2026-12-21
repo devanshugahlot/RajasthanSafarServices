@@ -74,12 +74,22 @@ export default function Logo({ variant = 'dark', className = '', heightClass = '
         <rect x="14" y="14" width="228" height="228" rx="36" fill="none" stroke="url(#rss-ic-gold)" strokeWidth="1.5" opacity="0.7" />
         <path
           d={DEVANAGARI_R_PATH}
-          transform="translate(46, 36) scale(0.92)"
+          transform="translate(52, 82) scale(0.84)"
           fill="url(#rss-ic-maroon)"
           stroke="url(#rss-ic-gold)"
           strokeWidth="3.5"
           strokeLinejoin="round"
         />
+        <g transform="translate(68, 12) rotate(-6 64 42) scale(0.86)">
+          <path d="M16 90 L6 30 L42 56 L68 12 L94 56 L130 30 L120 90 Q68 102 16 90 Z" fill="url(#rss-ic-gold)" stroke="#8A6A12" strokeWidth="2.6" strokeLinejoin="round" />
+          <path d="M21 82 Q68 92 115 82 L113 90 Q68 100 23 90 Z" fill="#FFF2C2" opacity="0.72" />
+          <circle cx="6" cy="26" r="8" fill="url(#rss-ic-gold)" stroke="#8A6A12" strokeWidth="1.8" />
+          <circle cx="42" cy="50" r="5" fill="#F6D365" stroke="#8A6A12" strokeWidth="1.4" />
+          <circle cx="68" cy="8" r="9" fill="url(#rss-ic-gold)" stroke="#8A6A12" strokeWidth="1.8" />
+          <circle cx="94" cy="50" r="5" fill="#F6D365" stroke="#8A6A12" strokeWidth="1.4" />
+          <circle cx="130" cy="26" r="8" fill="url(#rss-ic-gold)" stroke="#8A6A12" strokeWidth="1.8" />
+          <circle cx="68" cy="70" r="6" fill="#B3121B" stroke="#F6D365" strokeWidth="1.6" />
+        </g>
       </svg>
     );
   }
@@ -168,26 +178,14 @@ export default function Logo({ variant = 'dark', className = '', heightClass = '
           </filter>
         </defs>
 
-        {/* ========== LEFT BADGE: RSS (+CROWN ON FIRST 'R', 0.86 SCALE) ========== */}
-        <g transform="translate(-52, 122) scale(0.86)">
+        {/* ========== LEFT BADGE: RSS (0.86 SCALE, NO CROWN) ========== */}
+        <g transform="translate(-52, 100) scale(0.86)">
           <g transform="translate(185, 22)" fill={`url(#${id}-fort)`}>
             <path d="M0 220 V120 H22 V102 H38 V120 H56 V102 H72 V120 H94 V80 C108 58 134 58 148 80 V120 H172 V94 H188 V120 H208 V66 C222 44 250 44 264 66 V120 H286 V102 H306 V120 H332 V96 C344 76 368 76 380 96 V220 Z" />
             <circle cx="121" cy="54" r="5" />
             <circle cx="236" cy="39" r="6" />
           </g>
           <path d="M36 250 C20 156 80 74 196 64 C112 96 66 164 76 248 Z" fill={`url(#${id}-crimson)`} />
-          <g transform="translate(68, 18) rotate(-6 68 50) scale(0.95)" filter={`url(#${id}-crown-glow)`}>
-            <path d="M16 90 L6 30 L42 56 L68 12 L94 56 L130 30 L120 90 Q68 102 16 90 Z" fill={`url(#${id}-gold)`} stroke="#8A6A12" strokeWidth="2.6" strokeLinejoin="round" />
-            <path d="M21 82 Q68 92 115 82 L113 90 Q68 100 23 90 Z" fill="#FFF2C2" opacity="0.72" />
-            <circle cx="6" cy="26" r="8" fill={`url(#${id}-gold)`} stroke="#8A6A12" strokeWidth="1.8" />
-            <circle cx="42" cy="50" r="5" fill="#F6D365" stroke="#8A6A12" strokeWidth="1.4" />
-            <circle cx="68" cy="8" r="9" fill={`url(#${id}-gold)`} stroke="#8A6A12" strokeWidth="1.8" />
-            <circle cx="94" cy="50" r="5" fill="#F6D365" stroke="#8A6A12" strokeWidth="1.4" />
-            <circle cx="130" cy="26" r="8" fill={`url(#${id}-gold)`} stroke="#8A6A12" strokeWidth="1.8" />
-            <circle cx="68" cy="70" r="6" fill="#B3121B" stroke="#F6D365" strokeWidth="1.6" />
-            <circle cx="42" cy="74" r="3.8" fill="#7A0A0F" stroke="#F6D365" strokeWidth="1.2" />
-            <circle cx="94" cy="74" r="3.8" fill="#7A0A0F" stroke="#F6D365" strokeWidth="1.2" />
-          </g>
           <g transform="translate(64, 266)">
             <text
               x="0"
@@ -278,8 +276,20 @@ export default function Logo({ variant = 'dark', className = '', heightClass = '
           </g>
         </g>
 
-        {/* Wordmark "Rajasthan" — Devanagari र-style sweeping R (no pagdi) */}
+        {/* Wordmark "Rajasthan" — Devanagari र-style sweeping R + Golden Crown on R */}
         <g filter={`url(#${id}-soft-shadow)`}>
+          <g transform="translate(534, 24) rotate(-6 68 50) scale(0.95)" filter={`url(#${id}-crown-glow)`}>
+            <path d="M16 90 L6 30 L42 56 L68 12 L94 56 L130 30 L120 90 Q68 102 16 90 Z" fill={`url(#${id}-gold)`} stroke="#8A6A12" strokeWidth="2.6" strokeLinejoin="round" />
+            <path d="M21 82 Q68 92 115 82 L113 90 Q68 100 23 90 Z" fill="#FFF2C2" opacity="0.72" />
+            <circle cx="6" cy="26" r="8" fill={`url(#${id}-gold)`} stroke="#8A6A12" strokeWidth="1.8" />
+            <circle cx="42" cy="50" r="5" fill="#F6D365" stroke="#8A6A12" strokeWidth="1.4" />
+            <circle cx="68" cy="8" r="9" fill={`url(#${id}-gold)`} stroke="#8A6A12" strokeWidth="1.8" />
+            <circle cx="94" cy="50" r="5" fill="#F6D365" stroke="#8A6A12" strokeWidth="1.4" />
+            <circle cx="130" cy="26" r="8" fill={`url(#${id}-gold)`} stroke="#8A6A12" strokeWidth="1.8" />
+            <circle cx="68" cy="70" r="6" fill="#B3121B" stroke="#F6D365" strokeWidth="1.6" />
+            <circle cx="42" cy="74" r="3.8" fill="#7A0A0F" stroke="#F6D365" strokeWidth="1.2" />
+            <circle cx="94" cy="74" r="3.8" fill="#7A0A0F" stroke="#F6D365" strokeWidth="1.2" />
+          </g>
           <path
             d={DEVANAGARI_R_PATH}
             transform="translate(498, 108) scale(1.02)"

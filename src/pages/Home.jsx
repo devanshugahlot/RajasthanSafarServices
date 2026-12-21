@@ -99,10 +99,12 @@ export default function Home() {
             <h2 className="mt-2 font-serif text-3xl font-bold text-maroon-deep sm:text-4xl">
               {t('home.introTitle')}
             </h2>
+            <p className="mt-1.5 font-sans text-sm font-medium tracking-wide text-maroon/80 sm:text-base">
+              {t('home.introPrefix')}{' '}
+              <strong className="font-semibold text-maroon-deep">{siteConfig.brandName}</strong>
+            </p>
             <MandalaDivider className="my-4" />
             <p className="text-sm leading-relaxed text-sandstone-dark/85 sm:text-base">
-              {t('home.introPrefix') ? `${t('home.introPrefix')} ` : ''}
-              <strong className="text-maroon-deep">{siteConfig.brandName}</strong>{' '}
               {t('home.introBody')}
             </p>
           </motion.div>
