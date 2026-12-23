@@ -29,15 +29,43 @@ export default function Logo({ variant = 'dark', className = '', heightClass = '
         : variant;
 
   if (siteConfig.useCustomLogo) {
-    return (
-      <span className={`inline-flex items-center ${className}`}>
+    if (normalized === 'icon') {
+      return (
+        <img
+          src="/favicon-192.png"
+          alt={`${siteConfig.brandName} Icon`}
+          className={className || 'h-10 w-10 rounded-lg object-contain'}
+        />
+      );
+    }
+
+    const pictureEl = (
+      <picture className="inline-flex items-center">
+        <source srcSet="/images/logo-custom.webp" type="image/webp" />
         <img
           src="/images/logo-custom.png"
           alt={siteConfig.brandName}
-          className={heightClass || 'h-[52px] w-auto object-contain sm:h-[68px]'}
+          width={1560}
+          height={425}
+          decoding="async"
+          className={`block w-auto shrink-0 object-contain drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)] ${
+            heightClass || 'h-[48px] xs:h-[52px] sm:h-[60px] lg:h-[64px] xl:h-[70px]'
+          }`}
         />
-      </span>
+      </picture>
     );
+
+    if (normalized === 'light') {
+      return (
+        <span
+          className={`inline-flex items-center rounded-xl bg-maroon-deep px-3 py-2 shadow-md ${className}`}
+        >
+          {pictureEl}
+        </span>
+      );
+    }
+
+    return <span className={`inline-flex items-center ${className}`}>{pictureEl}</span>;
   }
 
   if (normalized === 'icon') {

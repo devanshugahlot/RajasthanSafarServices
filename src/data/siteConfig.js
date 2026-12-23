@@ -20,8 +20,8 @@ export const siteConfig = {
   showPrices: false,
 
   // ---- LOGO OVERRIDE FLAG ----
-  // Set to true and drop public/images/logo-custom.png to replace the inline SVG logo.
-  useCustomLogo: false,
+  // Set to true to render public/images/logo-custom.{webp,png} instead of the inline SVG logo.
+  useCustomLogo: true,
 
   // ---- FOUNDER SECTION CONFIG ----
   founder: {
