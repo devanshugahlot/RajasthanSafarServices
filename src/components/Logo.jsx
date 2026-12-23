@@ -39,30 +39,33 @@ export default function Logo({ variant = 'dark', className = '', heightClass = '
       );
     }
 
-    const isDarkBg = normalized === 'dark';
-    const webpSrc = isDarkBg ? '/images/logo-custom-dark.webp' : '/images/logo-custom.webp';
-    const pngSrc = isDarkBg ? '/images/logo-custom-dark.png' : '/images/logo-custom.png';
-    const shadowClass = isDarkBg
-      ? 'drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)]'
-      : 'drop-shadow-[0_1px_2px_rgba(77,17,17,0.08)]';
-
-    return (
-      <span className={`inline-flex items-center ${className}`}>
-        <picture className="inline-flex items-center">
-          <source srcSet={webpSrc} type="image/webp" />
-          <img
-            src={pngSrc}
-            alt={siteConfig.brandName}
-            width={1593}
-            height={439}
-            decoding="async"
-            className={`block w-auto shrink-0 object-contain ${shadowClass} ${
-              heightClass || 'h-[48px] xs:h-[52px] sm:h-[60px] lg:h-[64px] xl:h-[70px]'
-            }`}
-          />
-        </picture>
-      </span>
+    const pictureEl = (
+      <picture className="inline-flex items-center">
+        <source srcSet="/images/logo-custom.webp" type="image/webp" />
+        <img
+          src="/images/logo-custom.png"
+          alt={siteConfig.brandName}
+          width={1595}
+          height={457}
+          decoding="async"
+          className={`block w-auto shrink-0 object-contain drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)] ${
+            heightClass || 'h-[48px] xs:h-[52px] sm:h-[60px] lg:h-[64px] xl:h-[70px]'
+          }`}
+        />
+      </picture>
     );
+
+    if (normalized === 'light') {
+      return (
+        <span
+          className={`inline-flex items-center rounded-xl bg-maroon-deep px-3 py-2 shadow-md ${className}`}
+        >
+          {pictureEl}
+        </span>
+      );
+    }
+
+    return <span className={`inline-flex items-center ${className}`}>{pictureEl}</span>;
   }
 
   if (normalized === 'icon') {

@@ -51,17 +51,17 @@ export default function Header() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 border-b ${
+        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
           solidHeader
-            ? 'bg-[#FEF8E8]/96 shadow-royal backdrop-blur-md border-gold/45 py-2'
-            : 'bg-[#FEF8E8]/92 shadow-sm backdrop-blur-md border-gold/30 py-2.5'
+            ? 'bg-maroon-deep/95 shadow-royal backdrop-blur-md border-b border-gold/25 py-2'
+            : 'bg-gradient-to-b from-maroon-deep/80 via-maroon-deep/40 to-transparent py-3'
         }`}
       >
         <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-2 px-4 sm:px-6 lg:px-10 3xl:max-w-[1680px]">
           <Link to="/" className="shrink-0 focus:outline-none" aria-label={`${siteConfig.brandName} Home`}>
             <Logo
-              variant="light"
-              heightClass="h-[44px] xs:h-[48px] sm:h-[58px] lg:h-[62px] xl:h-[68px]"
+              variant="dark"
+              heightClass="h-[46px] xs:h-[52px] sm:h-[60px] lg:h-[62px] xl:h-[68px]"
             />
           </Link>
 
@@ -75,8 +75,8 @@ export default function Header() {
                 className={({ isActive }) =>
                   `relative py-1 text-sm font-medium tracking-wide whitespace-nowrap transition-colors ${
                     isActive
-                      ? 'text-maroon font-semibold'
-                      : 'text-maroon-deep/85 hover:text-maroon'
+                      ? 'text-gold-light'
+                      : 'text-sandstone/90 hover:text-gold-light'
                   }`
                 }
               >
@@ -99,9 +99,9 @@ export default function Header() {
           <div className="hidden items-center gap-2.5 lg:flex">
             <a
               href={siteConfig.phoneHref}
-              className="inline-flex items-center gap-2 rounded-full border border-maroon/30 bg-white/70 px-3.5 py-2 text-xs font-semibold text-maroon-deep transition hover:border-maroon hover:bg-maroon/5"
+              className="inline-flex items-center gap-2 rounded-full border border-gold/40 px-3.5 py-2 text-xs font-medium text-sandstone transition hover:border-gold hover:bg-gold/15"
             >
-              <FaPhoneAlt className="h-3 w-3 text-saffron-dark" />
+              <FaPhoneAlt className="h-3 w-3 text-gold-light" />
               <span className="hidden xl:inline">{siteConfig.phoneDisplay}</span>
               <span className="xl:hidden">{t('nav.call')}</span>
             </a>
@@ -112,16 +112,16 @@ export default function Header() {
             >
               {t('nav.planMyTrip')}
             </button>
-            <LanguageSwitcher tone="light" />
+            <LanguageSwitcher />
           </div>
 
           {/* Mobile Language Switcher + Hamburger */}
           <div className="flex items-center gap-2 lg:hidden">
-            <LanguageSwitcher tone="light" />
+            <LanguageSwitcher />
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-maroon/30 bg-white/75 text-maroon-deep transition hover:border-maroon hover:bg-maroon/5"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-gold/35 bg-maroon-deep/60 text-sandstone transition hover:border-gold hover:text-gold-light"
               aria-label={t('nav.menuOpen')}
             >
               <HiOutlineMenuAlt3 className="h-6 w-6" />
