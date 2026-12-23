@@ -11,15 +11,6 @@
       <stop offset="62%" stop-color="#C9A227" />
       <stop offset="100%" stop-color="#F6D365" />
     </linearGradient>
-    <linearGradient id="lg-pagdi-gold" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#F6B400" />
-      <stop offset="55%" stop-color="#FFE16A" />
-      <stop offset="100%" stop-color="#E8A000" />
-    </linearGradient>
-    <linearGradient id="lg-pill-bg" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF" />
-      <stop offset="100%" stop-color="#FBF3E0" />
-    </linearGradient>
     <linearGradient id="lg-crimson" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#C9141E" />
       <stop offset="55%" stop-color="#B3121B" />
@@ -154,16 +145,6 @@
   <path d="M1091 314 L1106 329 L1091 344 L1076 329 Z" fill="url(#lg-gold)" stroke="#FFFFFF" stroke-width="2" />
   <circle cx="1091" cy="329" r="3" fill="#7A0A0F" />
 
-  <!-- Pill "Safar Services" -->
-  <g transform="translate(506, 362)">
-    <rect x="0" y="0" width="1166" height="104" rx="52" fill="url(#lg-pill-bg)" stroke="url(#lg-gold-h)" stroke-width="5.5" />
-    <rect x="10" y="10" width="1146" height="84" rx="42" fill="none" stroke="url(#lg-gold)" stroke-width="2" />
-    <rect x="46" y="40" width="66" height="3.2" rx="1.6" fill="url(#lg-gold)" />
-    <rect x="58" y="51" width="54" height="3.2" rx="1.6" fill="url(#lg-gold)" />
-    <rect x="46" y="62" width="66" height="3.2" rx="1.6" fill="url(#lg-gold)" />
-    <rect x="1054" y="40" width="66" height="3.2" rx="1.6" fill="url(#lg-gold)" />
-    <rect x="1054" y="51" width="54" height="3.2" rx="1.6" fill="url(#lg-gold)" />
-    <rect x="1054" y="62" width="66" height="3.2" rx="1.6" fill="url(#lg-gold)" />
-    <text x="583" y="77" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-size="78" font-weight="700" letter-spacing="1.5" fill="#0B1F4B">Safar Services</text>
-  </g>
+  <!-- "Safar Services" — no white pill bg, aligned from 'j' to 'n' of Rajasthan -->
+  <text x="788" y="432" textLength="596" lengthAdjust="spacing" font-family="'Playfair Display', Georgia, serif" font-size="86" font-weight="700" fill="#0B1F4B" filter="url(#lg-soft-shadow)">Safar Services</text>
 </svg>

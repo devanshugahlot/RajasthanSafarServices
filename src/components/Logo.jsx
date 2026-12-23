@@ -122,15 +122,6 @@ export default function Logo({ variant = 'dark', className = '', heightClass = '
             <stop offset="62%" stopColor="#C9A227" />
             <stop offset="100%" stopColor="#F6D365" />
           </linearGradient>
-          <linearGradient id={`${id}-pagdi-gold`} x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#F6B400" />
-            <stop offset="55%" stopColor="#FFE16A" />
-            <stop offset="100%" stopColor="#E8A000" />
-          </linearGradient>
-          <linearGradient id={`${id}-pill-bg`} x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#FFFFFF" />
-            <stop offset="100%" stopColor="#FBF3E0" />
-          </linearGradient>
           <linearGradient id={`${id}-crimson`} x1="0%" y1="0%" x2="0%" y2="100%">
             <stop offset="0%" stopColor={isDark ? '#E6222B' : '#C9141E'} />
             <stop offset="55%" stopColor="#B3121B" />
@@ -319,29 +310,20 @@ export default function Logo({ variant = 'dark', className = '', heightClass = '
         <path d="M1091 314 L1106 329 L1091 344 L1076 329 Z" fill={`url(#${id}-gold)`} stroke={isDark ? '#4D1111' : '#FFFFFF'} strokeWidth="2" />
         <circle cx="1091" cy="329" r="3" fill={isDark ? '#4D1111' : '#7A0A0F'} />
 
-        {/* Full-width double-gold-bordered white-to-cream pill "Safar Services" */}
-        <g transform="translate(506, 362)">
-          <rect x="0" y="0" width="1166" height="104" rx="52" fill={`url(#${id}-pill-bg)`} stroke={`url(#${id}-gold-h)`} strokeWidth="5.5" />
-          <rect x="10" y="10" width="1146" height="84" rx="42" fill="none" stroke={`url(#${id}-gold)`} strokeWidth="2" />
-          <rect x="46" y="40" width="66" height="3.2" rx="1.6" fill={`url(#${id}-gold)`} />
-          <rect x="58" y="51" width="54" height="3.2" rx="1.6" fill={`url(#${id}-gold)`} />
-          <rect x="46" y="62" width="66" height="3.2" rx="1.6" fill={`url(#${id}-gold)`} />
-          <rect x="1054" y="40" width="66" height="3.2" rx="1.6" fill={`url(#${id}-gold)`} />
-          <rect x="1054" y="51" width="54" height="3.2" rx="1.6" fill={`url(#${id}-gold)`} />
-          <rect x="1054" y="62" width="66" height="3.2" rx="1.6" fill={`url(#${id}-gold)`} />
-          <text
-            x="583"
-            y="77"
-            textAnchor="middle"
-            fontFamily="'Playfair Display', Georgia, serif"
-            fontSize="78"
-            fontWeight="700"
-            letterSpacing="1.5"
-            fill="#0B1F4B"
-          >
-            Safar Services
-          </text>
-        </g>
+        {/* "Safar Services" — no white pill bg, aligned from 'j' to 'n' of Rajasthan */}
+        <text
+          x="788"
+          y="432"
+          textLength="596"
+          lengthAdjust="spacing"
+          fontFamily="'Playfair Display', Georgia, serif"
+          fontSize="86"
+          fontWeight="700"
+          fill={isDark ? '#FFE89E' : '#0B1F4B'}
+          filter={`url(#${id}-soft-shadow)`}
+        >
+          Safar Services
+        </text>
       </svg>
     </span>
   );

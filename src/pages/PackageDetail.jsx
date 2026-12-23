@@ -1,12 +1,11 @@
 import React, { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
   FaClock,
   FaMapMarkerAlt,
   FaCheck,
   FaTimes,
-  FaChevronDown,
   FaWhatsapp,
   FaArrowLeft,
   FaSun,
@@ -24,7 +23,6 @@ export default function PackageDetail() {
   const pkg = packagesData.find((p) => p.slug === slug);
 
   const [selectedImg, setSelectedImg] = useState(0);
-  const [openDay, setOpenDay] = useState(1);
   const [form, setForm] = useState({ name: '', phone: '', date: '', travellers: '2', message: '' });
   const [formErr, setFormErr] = useState('');
 
@@ -166,55 +164,53 @@ export default function PackageDetail() {
           </div>
 
           <div>
-            <h2 className="font-serif text-2xl font-bold text-maroon-deep mb-4">
-              {t('packageDetail.itinerary')}
-            </h2>
-            <div className="space-y-3">
-              {itinerary.map((item) => {
-                const isOpen = openDay === item.day;
-                return (
-                  <div
-                    key={item.day}
-                    className="overflow-hidden rounded-2xl border border-gold/35 bg-white shadow-sm"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setOpenDay(isOpen ? 0 : item.day)}
-                      aria-expanded={isOpen}
-                      className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
-                    >
-                      <div className="flex items-center gap-3">
-                        <span className="shrink-0 rounded-full bg-maroon px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-gold-light">
-                          {t('packageDetail.day')} {item.day}
-                        </span>
-                        <span className="font-serif text-sm font-bold text-maroon-deep sm:text-base">
-                          {item.title}
-                        </span>
-                      </div>
-                      <FaChevronDown
-                        className={`h-4 w-4 shrink-0 text-saffron transition-transform ${
-                          isOpen ? 'rotate-180' : ''
-                        }`}
-                      />
-                    </button>
-                    <AnimatePresence initial={false}>
-                      {isOpen && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: 'auto', opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.25 }}
-                          className="overflow-hidden"
-                        >
-                          <p className="border-t border-sandstone-warm px-5 pt-3 pb-5 text-sm leading-relaxed text-sandstone-dark/80">
-                            {item.description}
-                          </p>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
+            <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
+              <h2 className="font-serif text-2xl font-bold text-maroon-deep">
+                {t('packageDetail.itinerary')}
+              </h2>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/45 bg-sandstone px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-maroon">
+                <FaClock className="h-3 w-3 text-saffron" />
+                {durationLabel}
+              </span>
+            </div>
+
+            <div className="relative space-y-5">
+              {/* Vertical golden-saffron timeline line */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-6 left-[19px] top-6 w-[2px] bg-gradient-to-b from-saffron via-gold to-maroon/40 sm:left-[23px]"
+              />
+
+              {itinerary.map((item, idx) => (
+                <motion.article
+                  key={item.day}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.4, delay: Math.min(idx * 0.05, 0.25) }}
+                  className="relative flex gap-3.5 sm:gap-5"
+                >
+                  {/* Numbered Royal Timeline Node */}
+                  <div className="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-gold bg-royal-pattern font-serif text-xs font-bold text-gold-light shadow-md sm:h-12 sm:w-12 sm:text-sm">
+                    {String(item.day).padStart(2, '0')}
                   </div>
-                );
-              })}
+
+                  {/* Always-Visible Professional Day Card */}
+                  <div className="flex-1 rounded-2xl border border-gold/35 bg-white p-4 shadow-card transition hover:border-saffron/60 hover:shadow-royal sm:p-5">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <span className="rounded-full bg-saffron/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.18em] text-saffron-dark sm:text-[11px]">
+                        {t('packageDetail.day')} {item.day}
+                      </span>
+                      <h3 className="font-serif text-base font-bold leading-snug text-maroon-deep sm:text-lg">
+                        {item.title}
+                      </h3>
+                    </div>
+                    <p className="mt-2.5 border-t border-sandstone-warm pt-2.5 text-sm leading-relaxed text-sandstone-dark/80 sm:text-[14.5px]">
+                      {item.description}
+                    </p>
+                  </div>
+                </motion.article>
+              ))}
             </div>
           </div>
 

@@ -25,8 +25,12 @@ export default function PackageCard({ pkg, index = 0 }) {
       transition={{ duration: 0.5, delay: (index % 3) * 0.08 }}
       className="group flex flex-col overflow-hidden rounded-2xl border border-gold/30 bg-white shadow-card transition-all duration-300 hover:-translate-y-1.5 hover:shadow-royal"
     >
-      {/* Image */}
-      <div className="relative aspect-[16/10] overflow-hidden bg-sandstone-warm">
+      {/* Image (clickable to open package details) */}
+      <Link
+        to={`/packages/${pkg.slug}`}
+        aria-label={`${title} — ${t('packageCard.viewDetails')}`}
+        className="relative block aspect-[16/10] overflow-hidden bg-sandstone-warm focus:outline-none"
+      >
         <img
           src={pkg.image}
           alt={title}
@@ -44,7 +48,7 @@ export default function PackageCard({ pkg, index = 0 }) {
           <FaClock className="h-3 w-3 text-saffron" />
           {durationLabel}
         </span>
-      </div>
+      </Link>
 
       {/* Content */}
       <div className="flex flex-1 flex-col p-5">
