@@ -7,10 +7,11 @@ const OPTIONS = [
   { code: 'hi', label: 'हिन्दी', short: 'हिं' },
 ];
 
-export default function LanguageSwitcher({ inDrawer = false }) {
+export default function LanguageSwitcher({ inDrawer = false, tone = 'dark' }) {
   const { lang, setLang, t } = useLanguage();
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
+  const isLight = tone === 'light' && !inDrawer;
 
   const current = OPTIONS.find((o) => o.code === lang) || OPTIONS[0];
 
@@ -38,16 +39,20 @@ export default function LanguageSwitcher({ inDrawer = false }) {
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={t('nav.language')}
-        className={`inline-flex items-center justify-center gap-1.5 rounded-full border border-gold/45 bg-maroon-deep/60 px-3 py-1.5 text-xs font-semibold text-sandstone transition hover:border-gold hover:bg-gold/15 ${
-          inDrawer ? 'w-full py-2.5 justify-between px-4' : ''
-        }`}
+        className={`inline-flex items-center justify-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
+          isLight
+            ? 'border-maroon/30 bg-white/75 text-maroon-deep hover:border-maroon hover:bg-maroon/5'
+            : 'border-gold/45 bg-maroon-deep/60 text-sandstone hover:border-gold hover:bg-gold/15'
+        } ${inDrawer ? 'w-full py-2.5 justify-between px-4' : ''}`}
       >
         <span className="inline-flex items-center gap-1.5">
-          <FaGlobe className="h-3.5 w-3.5 text-gold-light shrink-0" />
+          <FaGlobe className={`h-3.5 w-3.5 shrink-0 ${isLight ? 'text-saffron-dark' : 'text-gold-light'}`} />
           <span>{inDrawer ? current.label : current.short}</span>
         </span>
         <FaChevronDown
-          className={`h-2.5 w-2.5 text-gold-light transition-transform ${open ? 'rotate-180' : ''}`}
+          className={`h-2.5 w-2.5 transition-transform ${isLight ? 'text-maroon' : 'text-gold-light'} ${
+            open ? 'rotate-180' : ''
+          }`}
         />
       </button>
 
