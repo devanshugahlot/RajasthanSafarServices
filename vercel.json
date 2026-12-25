@@ -11,17 +11,6 @@
       ],
       "destination": "https://rajasthansafarservices.in/:path*",
       "permanent": true
-    },
-    {
-      "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "rajasthansafarservices.vercel.app"
-        }
-      ],
-      "destination": "https://rajasthansafarservices.in/:path*",
-      "permanent": true
     }
   ],
   "headers": [

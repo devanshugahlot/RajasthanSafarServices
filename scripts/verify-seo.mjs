@@ -110,6 +110,37 @@ for (const route of routes) {
   if (/rajsthansafarservices\.com|vercel\.app|localhost|example\.com|Supriya|XXXXX|priceRange|"offers"/i.test(headHtml)) {
     errors.push(`[BAD TOKEN IN HEAD] ${route}`);
   }
+
+  // Strict guard: NO resource URL (<script src>, <link href> except canonical/alternate, <img src>, <source srcset>, manifest)
+  // may point to an absolute URL on the site's own domain (prevents ERR_NAME_NOT_RESOLVED when custom DNS isn't live yet).
+  const ownDomainRe = /^https?:\/\/(?:www\.)?(?:rajasthansafarservices\.in|rajasthansafarservices\.vercel\.app)(?:\/|$)/i;
+  for (const m of html.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi)) {
+    if (ownDomainRe.test(m[1])) {
+      errors.push(`[ABS RESOURCE] ${route} <script src="${m[1]}"> must be root-relative`);
+    }
+  }
+  for (const m of html.matchAll(/<link\b([^>]*)>/gi)) {
+    const attrs = m[1];
+    const relMatch = attrs.match(/\brel=["']([^"']+)["']/i);
+    const hrefMatch = attrs.match(/\bhref=["']([^"']+)["']/i);
+    if (!hrefMatch) continue;
+    const rel = (relMatch?.[1] || '').toLowerCase();
+    if (rel === 'canonical' || rel === 'alternate') continue;
+    if (ownDomainRe.test(hrefMatch[1])) {
+      errors.push(`[ABS RESOURCE] ${route} <link rel="${rel}" href="${hrefMatch[1]}"> must be root-relative`);
+    }
+  }
+  for (const m of html.matchAll(/<img\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi)) {
+    if (ownDomainRe.test(m[1])) {
+      errors.push(`[ABS RESOURCE] ${route} <img src="${m[1]}"> must be root-relative`);
+    }
+  }
+  for (const m of html.matchAll(/<source\b[^>]*\bsrcset=["']([^"']+)["'][^>]*>/gi)) {
+    const firstUrl = m[1].trim().split(/\s+/)[0];
+    if (ownDomainRe.test(firstUrl)) {
+      errors.push(`[ABS RESOURCE] ${route} <source srcset="${m[1]}"> must be root-relative`);
+    }
+  }
 }
 
 // Check 404.html

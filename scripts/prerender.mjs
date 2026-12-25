@@ -81,6 +81,11 @@ function injectHeadAndBody(seo, bodyHtml) {
   // Replace <title>
   html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${fullTitle}</title>`);
 
+  // Keep the hero LCP preload ONLY on the home page so inner pages never warn about unused preloads
+  if (seo.path !== '/') {
+    html = html.replace(/<link\s+rel="preload"\s+as="image"\s+href="\/images\/hawa-mahal\.webp"[^>]*>\s*/gi, '');
+  }
+
   // Strip tags we will regenerate cleanly for this exact route
   html = html.replace(/<meta\s+name="(description|robots|google-site-verification|msvalidate\.01|twitter:[^"]+)"[^>]*>\s*/gi, '');
   html = html.replace(/<meta\s+property="og:[^"]+"[^>]*>\s*/gi, '');
