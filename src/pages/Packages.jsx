@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import PageBanner from '../components/PageBanner';
 import PackageCard from '../components/PackageCard';
+import SEOHead from '../components/SEOHead';
+import { staticPagesSeo } from '../data/seoData';
 import packagesData from '../data/packages.json';
 import { useEnquiry } from '../context/EnquiryContext';
 import { useLanguage } from '../context/LanguageContext';
@@ -24,11 +26,16 @@ export default function Packages() {
 
   return (
     <div className="bg-blockprint min-h-screen">
+      <SEOHead {...staticPagesSeo.packages} />
       <PageBanner
         eyebrow={t('packagesPage.eyebrow')}
         title={t('packagesPage.title')}
         subtitle={t('packagesPage.subtitle')}
         image="/images/jaisalmer-fort.jpg"
+        breadcrumbs={[
+          { name: t('nav.home'), path: '/' },
+          { name: t('nav.packages'), path: '/packages/' },
+        ]}
       />
 
       <section className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 sm:py-20 lg:px-10 3xl:max-w-[1680px]">

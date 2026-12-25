@@ -20,6 +20,10 @@ import HeroSection from '../components/HeroSection';
 import AnimatedCounter from '../components/AnimatedCounter';
 import FounderSection from '../components/FounderSection';
 import PackageCard from '../components/PackageCard';
+import SEOHead from '../components/SEOHead';
+import { staticPagesSeo } from '../data/seoData';
+import { toWebp } from '../utils/images';
+import { trackWhatsAppClick } from '../utils/analytics';
 import {
   SectionHeading,
   MandalaDivider,
@@ -77,6 +81,7 @@ export default function Home() {
 
   return (
     <div className="bg-blockprint">
+      <SEOHead {...staticPagesSeo.home} />
       {/* 1. HERO SECTION */}
       <HeroSection />
 
@@ -96,13 +101,13 @@ export default function Home() {
             <p className="font-accent text-xl italic text-saffron-dark sm:text-2xl">
               {t('home.introPhrase')}
             </p>
-            <h2 className="mt-2 font-serif text-3xl font-bold text-maroon-deep sm:text-4xl">
-              {t('home.introTitle')}
-            </h2>
-            <p className="mt-1.5 font-sans text-sm font-medium tracking-wide text-maroon/80 sm:text-base">
-              {t('home.introPrefix')}{' '}
-              <strong className="font-semibold text-maroon-deep">{siteConfig.brandName}</strong>
-            </p>
+            <h1 className="mt-2 font-serif text-3xl font-bold text-maroon-deep sm:text-4xl">
+              {t('home.introTitle')} &amp; Car Rental with Driver
+              <span className="mt-1.5 block font-sans text-sm font-medium tracking-wide text-maroon/80 sm:text-base">
+                {t('home.introPrefix')}{' '}
+                <strong className="font-semibold text-maroon-deep">{siteConfig.brandName}</strong>
+              </span>
+            </h1>
             <MandalaDivider className="my-4" />
             <p className="text-sm leading-relaxed text-sandstone-dark/85 sm:text-base">
               {t('home.introBody')}
@@ -149,7 +154,7 @@ export default function Home() {
 
           <div className="mt-11 text-center">
             <Link
-              to="/packages"
+              to="/packages/"
               className="inline-flex items-center gap-2.5 rounded-full bg-maroon px-8 py-3.5 text-xs font-semibold uppercase tracking-widest text-sandstone shadow-royal transition hover:-translate-y-0.5 hover:bg-saffron"
             >
               {t('home.viewAllPackages')}
@@ -184,17 +189,22 @@ export default function Home() {
                   className="group"
                 >
                   <Link
-                    to="/destinations"
+                    to={`/destinations/${dest.id}/`}
                     className="block overflow-hidden border-2 border-gold/40 bg-white p-2 shadow-card transition duration-300 jharokha-arch-frame hover:-translate-y-1.5 hover:border-saffron hover:shadow-royal"
                   >
                     <div className="relative aspect-[4/5] overflow-hidden jharokha-arch-frame bg-maroon-deep">
-                      <img
-                        src={dest.image}
-                        alt={`${name} — ${nickname}`}
-                        loading="lazy"
-                        decoding="async"
-                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
-                      />
+                      <picture>
+                        <source srcSet={toWebp(dest.image)} type="image/webp" />
+                        <img
+                          src={dest.image}
+                          alt={`${name} — ${nickname} heritage tour in Rajasthan`}
+                          width={640}
+                          height={800}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        />
+                      </picture>
                       <div className="absolute inset-0 bg-gradient-to-t from-maroon-deep/90 via-maroon-deep/20 to-transparent" />
                       <div className="absolute inset-x-0 bottom-0 p-5 text-center text-sandstone">
                         <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-gold-light">
@@ -281,15 +291,20 @@ export default function Home() {
                   className="group relative block w-full break-inside-avoid overflow-hidden rounded-2xl border border-gold/30 bg-sandstone-warm text-left shadow-card focus:outline-none"
                   aria-label={`${title} — ${location}`}
                 >
-                  <img
-                    src={item.image}
-                    alt={`${title} — ${location}`}
-                    loading="lazy"
-                    decoding="async"
-                    className={`w-full object-cover transition-transform duration-700 group-hover:scale-110 ${
-                      item.tall ? 'aspect-[3/4]' : 'aspect-[4/3]'
-                    }`}
-                  />
+                  <picture>
+                    <source srcSet={toWebp(item.image)} type="image/webp" />
+                    <img
+                      src={item.image}
+                      alt={`${title}, ${location} — Rajasthan travel photo`}
+                      width={item.tall ? 600 : 800}
+                      height={item.tall ? 800 : 600}
+                      loading="lazy"
+                      decoding="async"
+                      className={`w-full object-cover transition-transform duration-700 group-hover:scale-110 ${
+                        item.tall ? 'aspect-[3/4]' : 'aspect-[4/3]'
+                      }`}
+                    />
+                  </picture>
                   <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-maroon-deep/85 via-transparent to-transparent p-3.5 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                     <p className="font-serif text-sm font-bold text-sandstone">{title}</p>
                     <p className="text-[11px] text-gold-light">{location}</p>
@@ -466,6 +481,7 @@ export default function Home() {
               href={buildWhatsAppUrl(t('whatsappMessages.default'))}
               target="_blank"
               rel="noreferrer"
+              onClick={() => trackWhatsAppClick('home-cta-banner')}
               className="inline-flex items-center gap-2 rounded-full border border-gold/60 bg-white/10 px-7 py-3.5 text-xs font-semibold uppercase tracking-widest text-sandstone backdrop-blur-sm transition hover:bg-[#25D366] hover:border-[#25D366] hover:text-white sm:text-sm"
             >
               <FaWhatsapp className="h-4 w-4" />

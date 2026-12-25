@@ -36,7 +36,12 @@ function FounderImage({ src, fallback, alt, className, objectPosition, width, he
 export default function FounderSection() {
   const { t, dict } = useLanguage();
   const founder = siteConfig.founder;
-  const stats = dict.founder?.stats || founder.stats;
+  const stats =
+    Array.isArray(founder.stats) && founder.stats.length > 0
+      ? dict.founder?.stats?.length > 0
+        ? dict.founder.stats
+        : founder.stats
+      : [];
 
   return (
     <section
@@ -143,22 +148,26 @@ export default function FounderSection() {
               {t('founder.bio')}
             </p>
 
-            {/* Thin divider */}
-            <div className="my-6 h-px w-full bg-gold/40" />
+            {stats.length > 0 && (
+              <>
+                {/* Thin divider */}
+                <div className="my-6 h-px w-full bg-gold/40" />
 
-            {/* 3 Placeholder Stats Row */}
-            <div className="grid grid-cols-3 gap-3 sm:gap-6">
-              {stats.map((stat) => (
-                <div key={stat.label} className="min-w-0">
-                  <p className="font-serif text-2xl font-bold text-maroon-deep sm:text-3xl">
-                    {stat.value}
-                  </p>
-                  <p className="mt-1 text-[11px] font-medium leading-snug text-sandstone-dark/75 sm:text-xs">
-                    {stat.label}
-                  </p>
+                {/* Stats Row */}
+                <div className="grid grid-cols-3 gap-3 sm:gap-6">
+                  {stats.map((stat) => (
+                    <div key={stat.label} className="min-w-0">
+                      <p className="font-serif text-2xl font-bold text-maroon-deep sm:text-3xl">
+                        {stat.value}
+                      </p>
+                      <p className="mt-1 text-[11px] font-medium leading-snug text-sandstone-dark/75 sm:text-xs">
+                        {stat.label}
+                      </p>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
+              </>
+            )}
           </motion.div>
         </div>
       </div>

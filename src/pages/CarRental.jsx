@@ -9,6 +9,11 @@ import {
   FaShieldAlt,
 } from 'react-icons/fa';
 import PageBanner from '../components/PageBanner';
+import SEOHead from '../components/SEOHead';
+import { staticPagesSeo } from '../data/seoData';
+import { carRentalGuide } from '../data/seoCopy';
+import { toWebp } from '../utils/images';
+import { trackWhatsAppClick } from '../utils/analytics';
 import { SectionHeading } from '../components/DecorativePatterns';
 import { siteConfig, buildWhatsAppUrl } from '../data/siteConfig';
 import { useLanguage } from '../context/LanguageContext';
@@ -19,11 +24,16 @@ export default function CarRental() {
 
   return (
     <div className="bg-blockprint min-h-screen">
+      <SEOHead {...staticPagesSeo.carRental} />
       <PageBanner
         eyebrow={t('carRental.eyebrow')}
         title={t('carRental.title')}
         subtitle={t('carRental.subtitle')}
         image="/images/amber-fort.jpg"
+        breadcrumbs={[
+          { name: t('nav.home'), path: '/' },
+          { name: t('nav.carRental'), path: '/car-rental/' },
+        ]}
       />
 
       <section className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 sm:py-20 lg:px-10 3xl:max-w-[1680px]">
@@ -53,13 +63,18 @@ export default function CarRental() {
                 className="group flex flex-col overflow-hidden rounded-3xl border border-gold/35 bg-white shadow-card transition hover:-translate-y-1 hover:shadow-royal"
               >
                 <div className="relative aspect-[16/10] overflow-hidden bg-sandstone-warm">
-                  <img
-                    src={car.image}
-                    alt={name}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
+                  <picture>
+                    <source srcSet={toWebp(car.image)} type="image/webp" />
+                    <img
+                      src={car.image}
+                      alt={`${name} — ${category} rental with driver in Rajasthan`}
+                      width={960}
+                      height={600}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </picture>
                   <span className="absolute left-4 top-4 rounded-full border border-gold/50 bg-maroon-deep/85 px-3.5 py-1 text-[10px] font-semibold uppercase tracking-widest text-gold-light backdrop-blur-sm">
                     {category}
                   </span>
@@ -109,6 +124,7 @@ export default function CarRental() {
                       )}
                       target="_blank"
                       rel="noreferrer"
+                      onClick={() => trackWhatsAppClick(`car-rental-${car.id}`)}
                       className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-white shadow transition hover:brightness-95"
                     >
                       <FaWhatsapp className="h-4 w-4" />
@@ -136,6 +152,17 @@ export default function CarRental() {
             </div>
           </div>
         </div>
+
+        <article className="mt-10 rounded-3xl border border-gold/30 bg-white p-7 shadow-card sm:p-9 space-y-4">
+          <h2 className="font-serif text-2xl font-bold text-maroon-deep">
+            {carRentalGuide.heading}
+          </h2>
+          {carRentalGuide.paragraphs.map((p) => (
+            <p key={p.slice(0, 32)} className="text-sm leading-relaxed text-sandstone-dark/85 sm:text-base">
+              {p}
+            </p>
+          ))}
+        </article>
       </section>
     </div>
   );

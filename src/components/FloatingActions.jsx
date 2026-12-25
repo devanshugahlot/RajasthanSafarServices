@@ -2,6 +2,7 @@ import React, { useState, useCallback } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { FaWhatsapp, FaPhoneAlt } from 'react-icons/fa';
 import { siteConfig } from '../data/siteConfig';
+import { trackCallClick } from '../utils/analytics';
 import { useEnquiry } from '../context/EnquiryContext';
 import { useLanguage } from '../context/LanguageContext';
 import ChatPopup from './ChatPopup';
@@ -37,6 +38,7 @@ export default function FloatingActions() {
       >
         <motion.a
           href={siteConfig.phoneHref}
+          onClick={() => trackCallClick('mobile-side-tab')}
           initial={prefersReduced ? false : { x: 56, opacity: 0 }}
           animate={{ x: 0, opacity: 1 }}
           transition={{ duration: 0.4, delay: 0.25 }}

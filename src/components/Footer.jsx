@@ -6,12 +6,13 @@ import {
   FaEnvelope,
   FaMapMarkerAlt,
   FaInstagram,
-  FaFacebookF,
-  FaYoutube,
 } from 'react-icons/fa';
 import Logo from './Logo';
 import { JharokhaBottomBorder } from './DecorativePatterns';
 import { siteConfig, buildWhatsAppUrl } from '../data/siteConfig';
+import destinationsData from '../data/destinations.json';
+import packagesData from '../data/packages.json';
+import { trackCallClick, trackWhatsAppClick } from '../utils/analytics';
 import { useEnquiry } from '../context/EnquiryContext';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -19,8 +20,7 @@ export default function Footer() {
   const { openEnquiry } = useEnquiry();
   const { t, dict } = useLanguage();
   const year = new Date().getFullYear();
-
-  const cities = ['Jaipur', 'Udaipur', 'Jodhpur', 'Jaisalmer', 'Pushkar', 'Mount Abu', 'Ranthambore', 'Bikaner'];
+  const topPackages = packagesData.filter((p) => p.featured).slice(0, 6);
 
   return (
     <footer className="relative bg-royal-pattern text-sandstone pb-16 lg:pb-0">
@@ -40,35 +40,19 @@ export default function Footer() {
             <p className="text-sm leading-relaxed text-sandstone-warm/80">
               {t('footer.bio')}
             </p>
-            <div className="flex items-center gap-3 pt-1">
-              <a
-                href={siteConfig.social.instagram}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Instagram"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-gold/35 text-gold-light transition hover:border-gold hover:bg-saffron hover:text-white"
-              >
-                <FaInstagram className="h-4 w-4" />
-              </a>
-              <a
-                href={siteConfig.social.facebook}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Facebook"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-gold/35 text-gold-light transition hover:border-gold hover:bg-saffron hover:text-white"
-              >
-                <FaFacebookF className="h-3.5 w-3.5" />
-              </a>
-              <a
-                href={siteConfig.social.youtube}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="YouTube"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-gold/35 text-gold-light transition hover:border-gold hover:bg-saffron hover:text-white"
-              >
-                <FaYoutube className="h-4 w-4" />
-              </a>
-            </div>
+            {siteConfig.social?.instagram && (
+              <div className="flex items-center gap-3 pt-1">
+                <a
+                  href={siteConfig.social.instagram}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Instagram"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-gold/35 text-gold-light transition hover:border-gold hover:bg-saffron hover:text-white"
+                >
+                  <FaInstagram className="h-4 w-4" />
+                </a>
+              </div>
+            )}
           </div>
 
           {/* Quick Links */}
@@ -78,11 +62,23 @@ export default function Footer() {
             </h3>
             <ul className="space-y-2.5 text-sm text-sandstone-warm/85">
               <li><Link to="/" className="transition hover:text-gold-light">{t('nav.home')}</Link></li>
-              <li><Link to="/packages" className="transition hover:text-gold-light">{t('nav.packages')}</Link></li>
-              <li><Link to="/destinations" className="transition hover:text-gold-light">{t('nav.destinations')}</Link></li>
-              <li><Link to="/car-rental" className="transition hover:text-gold-light">{t('nav.carRental')}</Link></li>
-              <li><Link to="/about" className="transition hover:text-gold-light">{t('nav.about')}</Link></li>
-              <li><Link to="/contact" className="transition hover:text-gold-light">{t('nav.contact')}</Link></li>
+              <li><Link to="/packages/" className="transition hover:text-gold-light">{t('nav.packages')}</Link></li>
+              <li><Link to="/destinations/" className="transition hover:text-gold-light">{t('nav.destinations')}</Link></li>
+              <li><Link to="/car-rental/" className="transition hover:text-gold-light">{t('nav.carRental')}</Link></li>
+              <li><Link to="/about/" className="transition hover:text-gold-light">{t('nav.about')}</Link></li>
+              <li><Link to="/contact/" className="transition hover:text-gold-light">{t('nav.contact')}</Link></li>
+            </ul>
+            <h3 className="mt-6 mb-2.5 font-serif text-xs font-semibold uppercase tracking-wider text-gold-light">
+              Popular Tours
+            </h3>
+            <ul className="space-y-1.5 text-xs text-sandstone-warm/80">
+              {topPackages.map((p) => (
+                <li key={p.id}>
+                  <Link to={`/packages/${p.slug}/`} className="transition hover:text-gold-light">
+                    {p.title}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -92,13 +88,13 @@ export default function Footer() {
               {t('footer.destinations')}
             </h3>
             <ul className="grid grid-cols-2 gap-y-2.5 gap-x-2 text-sm text-sandstone-warm/85">
-              {cities.map((city) => (
-                <li key={city}>
+              {destinationsData.map((dest) => (
+                <li key={dest.id}>
                   <Link
-                    to="/destinations"
+                    to={`/destinations/${dest.id}/`}
                     className="transition hover:text-gold-light"
                   >
-                    {dict.citiesMap?.[city] || city}
+                    {dict.citiesMap?.[dest.name] || dest.name}
                   </Link>
                 </li>
               ))}
@@ -124,7 +120,11 @@ export default function Footer() {
               </li>
               <li className="flex items-center gap-3">
                 <FaPhoneAlt className="h-3.5 w-3.5 shrink-0 text-saffron-light" />
-                <a href={siteConfig.phoneHref} className="transition hover:text-gold-light">
+                <a
+                  href={siteConfig.phoneHref}
+                  onClick={() => trackCallClick('footer')}
+                  className="transition hover:text-gold-light"
+                >
                   {siteConfig.phoneDisplay}
                 </a>
               </li>
@@ -134,6 +134,7 @@ export default function Footer() {
                   href={buildWhatsAppUrl(t('whatsappMessages.default'))}
                   target="_blank"
                   rel="noreferrer"
+                  onClick={() => trackWhatsAppClick('footer')}
                   className="transition hover:text-gold-light"
                 >
                   {t('footer.whatsappConcierge')}

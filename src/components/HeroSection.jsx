@@ -8,6 +8,8 @@ import {
   FaChevronDown,
 } from 'react-icons/fa';
 import { siteConfig, buildWhatsAppUrl } from '../data/siteConfig';
+import { trackWhatsAppClick } from '../utils/analytics';
+import { toWebp } from '../utils/images';
 import { JharokhaBottomBorder, BrassLantern } from './DecorativePatterns';
 import { useEnquiry } from '../context/EnquiryContext';
 import { useLanguage } from '../context/LanguageContext';
@@ -45,6 +47,18 @@ export default function HeroSection() {
     }, SLIDE_INTERVAL);
     return () => clearInterval(timer);
   }, [paused, prefersReduced, slides.length]);
+
+  // Prefetch remaining hero slides lazily after first paint so LCP stays fast
+  useEffect(() => {
+    const prefetch = () => {
+      slides.slice(1).forEach((s) => {
+        const img = new Image();
+        img.src = toWebp(s.image);
+      });
+    };
+    const timer = window.setTimeout(prefetch, 1800);
+    return () => window.clearTimeout(timer);
+  }, [slides]);
 
   const goPrev = () => setIndex((prev) => (prev - 1 + slides.length) % slides.length);
   const goNext = () => setIndex((prev) => (prev + 1) % slides.length);
@@ -95,15 +109,20 @@ export default function HeroSection() {
           transition={{ duration: 1.05, ease: 'easeInOut' }}
           className="absolute inset-0 z-0"
         >
-          <img
-            src={activeSlide.image}
-            alt={activeSlide.alt}
-            loading={index === 0 ? 'eager' : 'lazy'}
-            decoding="async"
-            className={`h-full w-full object-cover object-center ${
-              prefersReduced ? '' : 'animate-ken-burns'
-            }`}
-          />
+          <picture className="block h-full w-full">
+            <source srcSet={toWebp(activeSlide.image)} type="image/webp" />
+            <img
+              src={activeSlide.image}
+              alt={activeSlide.alt}
+              width={1600}
+              height={1067}
+              loading={index === 0 ? 'eager' : 'lazy'}
+              decoding={index === 0 ? 'sync' : 'async'}
+              className={`h-full w-full object-cover object-center ${
+                prefersReduced ? '' : 'animate-ken-burns'
+              }`}
+            />
+          </picture>
         </motion.div>
       </AnimatePresence>
 
@@ -184,7 +203,11 @@ export default function HeroSection() {
                 {slideCopy.eyebrow}
               </motion.p>
 
-              <h1 className="font-serif text-[2.25rem] font-bold leading-[1.1] tracking-wide text-sandstone drop-shadow-lg xs:text-[2.6rem] sm:text-5xl md:text-6xl lg:text-[4.25rem] 3xl:text-[5rem]">
+              <div
+                role="heading"
+                aria-level="2"
+                className="font-serif text-[2.25rem] font-bold leading-[1.1] tracking-wide text-sandstone drop-shadow-lg xs:text-[2.6rem] sm:text-5xl md:text-6xl lg:text-[4.25rem] 3xl:text-[5rem]"
+              >
                 {words.map((word, wIdx) => (
                   <motion.span
                     key={`${activeSlide.id}-${wIdx}`}
@@ -200,7 +223,7 @@ export default function HeroSection() {
                     {word}
                   </motion.span>
                 ))}
-              </h1>
+              </div>
 
               <motion.p
                 initial={{ opacity: 0, y: 18 }}
@@ -228,6 +251,7 @@ export default function HeroSection() {
               )}
               target="_blank"
               rel="noreferrer"
+              onClick={() => trackWhatsAppClick('hero-cta')}
               className="inline-flex items-center gap-2.5 rounded-full border border-gold/60 bg-maroon-deep/55 px-6 py-3.5 text-xs font-semibold uppercase tracking-wider text-sandstone backdrop-blur-sm transition hover:-translate-y-0.5 hover:bg-[#25D366] hover:border-[#25D366] hover:text-white sm:text-sm"
             >
               <FaWhatsapp className="h-4 w-4" />

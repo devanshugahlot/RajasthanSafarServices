@@ -89,11 +89,28 @@ All images live in **`public/images/`**. Simply replace any file with your own h
 
 ## Deployment (Vercel / Netlify)
 
-### Vercel
+### Vercel (Recommended — canonical host `https://rajasthansafarservices.in`)
 1. Push this project to GitHub.
 2. Import the repository at [vercel.com](https://vercel.com).
-3. Keep defaults: **Framework Preset:** Vite, **Build Command:** `npm run build`, **Output Directory:** `dist`.
-4. Add a `vercel.json` rewrite if needed for client-side routes (already straightforward with React Router).
+3. Keep defaults: **Framework Preset:** Vite, **Build Command:** `npm run build` (runs Vite build + static prerenderer + sitemap/robots generator), **Output Directory:** `dist`.
+4. Go to **Vercel → Project Settings → Domains** and add both:
+   - `rajasthansafarservices.in` (Primary / Canonical)
+   - `www.rajasthansafarservices.in` (Redirects 301 to root domain via `vercel.json`)
+5. Add these **exact DNS records** at your domain registrar:
+   - **Root domain (`@`):** Type `A` | Name `@` | Value `76.76.21.21`
+   - **WWW subdomain:** Type `CNAME` | Name `www` | Value `cname.vercel-dns.com`
+6. Wait for DNS propagation & automatic HTTPS SSL certificate issuance on Vercel.
+
+> Optional environment variable: set `VITE_SITE_URL=https://rajasthansafarservices.in` in Vercel if deploying staging/custom previews.
+
+### Hindi / Multi-Language SEO Note
+Currently, the Hindi language switcher (`EN / हिं`) updates text client-side on the same URLs, so **no `hreflang` tags** are emitted pointing to identical URLs. English (`<html lang="en">`) remains the canonical indexable version. If you later want Hindi pages to rank separately on Google, creating dedicated `/hi/...` routes with bidirectional `hreflang="en-IN"` / `hreflang="hi-IN"` can be added as a separate future upgrade.
+
+### Editing SEO Metadata
+- Central domain, phone, WhatsApp, email, verification tokens & GA4 ID: `src/data/siteConfig.js`
+- Page titles, meta descriptions, canonical URLs & JSON-LD schema builders: `src/data/seoData.js`
+- Extended package/destination/car-rental SEO copy: `src/data/seoCopy.js`
+- Re-run `npm run build` after changes to regenerate prerendered HTML, `sitemap.xml`, and `robots.txt`.
 
 ### Netlify
 1. Push to GitHub or drag & drop the built `dist/` folder at [app.netlify.com](https://app.netlify.com).

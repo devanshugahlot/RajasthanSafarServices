@@ -6,7 +6,7 @@
   "description": "Rajasthan Safar Services — Journey Through the Land of Kings. Tour packages and private car rental with driver across Rajasthan.",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/prerender.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

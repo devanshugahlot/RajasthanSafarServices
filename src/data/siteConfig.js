@@ -6,13 +6,29 @@
  *  social links, fleet pricing, hero slides, and FAQs right here.
  */
 
+const envSiteUrl =
+  typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_SITE_URL
+    ? String(import.meta.env.VITE_SITE_URL).trim()
+    : '';
+
+export const siteUrl = (envSiteUrl || 'https://rajasthansafarservices.in').replace(/\/+$/, '');
+export const siteUrlWithSlash = `${siteUrl}/`;
+
 export const siteConfig = {
   brandName: 'Rajasthan Safar Services',
+  alternateNames: ['Rajasthan Safar', 'RSS Tours'],
   shortName: 'Rajasthan',
   subName: 'SAFAR SERVICES',
   tagline: 'Journey Through the Land of Kings',
-  domain: 'rajsthansafarservices.com',
+  siteUrl,
+  domain: 'rajasthansafarservices.in',
   foundedYear: 2010,
+
+  // ---- ANALYTICS & SEARCH CONSOLE VERIFICATION HOOKS ----
+  // Leave blank until ready; meta tags & GA4 script only render when set.
+  googleSiteVerification: '',
+  bingSiteVerification: '',
+  gaMeasurementId: '',
 
   // ---- PRICE VISIBILITY FLAG ----
   // Set to true to show package prices and car rental rates across the site.
@@ -37,11 +53,7 @@ export const siteConfig = {
     alt: 'Ankush Kumar, Founder of Rajasthan Safar Services',
     bio: 'Born and raised in Rajasthan, I started Rajasthan Safar Services out of a genuine love for sharing the warmth, heritage and hidden beauty of my homeland. I personally review every itinerary for comfort, safety and cultural depth so every guest travels like family—not just a tourist.',
     bioHi: 'राजस्थान की धरती में पले-बढ़े होने के कारण मैंने अपने राज्य की असल मेहमाननवाज़ी, विरासत और अनदेखी खूबसूरती को मेहमानों तक पहुँचाने के लिए Rajasthan Safar Services की शुरुआत की। मैं खुद हर यात्रा कार्यक्रम की आराम, सुरक्षा और सांस्कृतिक अनुभव के लिए जाँच करता हूँ, ताकि हर यात्री सिर्फ़ सैलानी नहीं बल्कि परिवार की तरह घूमे।',
-    stats: [
-      { value: 'XX+', label: 'Years Experience', labelHi: 'वर्षों का अनुभव' },
-      { value: 'XX+', label: 'Happy Travellers', labelHi: 'संतुष्ट यात्री' },
-      { value: 'XX+', label: 'Tours Completed', labelHi: 'सफल यात्राएँ' },
-    ],
+    stats: [],
   },
 
   // ---- WHATSAPP CHAT POPUP ----
@@ -57,14 +69,27 @@ export const siteConfig = {
   },
 
   // ---- CONTACT DETAILS ----
+  phone: '+91 63753 09230',
+  phoneLink: 'tel:+916375309230',
   phoneDisplay: '+91 63753 09230',
   phoneHref: 'tel:+916375309230',
+  phoneSchema: '+91-63753-09230',
   whatsappNumber: '916375309230', // Country code + number, digits only
   whatsappDefaultMessage:
     'Namaste Rajasthan Safar Services! I would like to plan a Rajasthan trip. Please share details and a personalised quote.',
   email: 'rajsthansafarservices@gmail.com',
   address: '14 Heritage Plaza, MI Road, Near Panch Batti, Jaipur, Rajasthan 302001',
+  addressParts: {
+    streetAddress: '14 Heritage Plaza, MI Road, Near Panch Batti',
+    addressLocality: 'Jaipur',
+    addressRegion: 'Rajasthan',
+    postalCode: '302001',
+    addressCountry: 'IN',
+  },
+  // Confirmed registered office address included in TravelAgency PostalAddress schema.
+  isAddressVerified: true,
   workingHours: 'Open Daily: 8:00 AM – 10:00 PM IST (24/7 On-Trip Support)',
+  openingHours: 'Mo-Su 08:00-22:00',
 
   // ---- GOOGLE MAP EMBED (Jaipur MI Road Placeholder) ----
   mapEmbedUrl:
@@ -72,10 +97,7 @@ export const siteConfig = {
 
   // ---- SOCIAL LINKS ----
   social: {
-    instagram: 'https://instagram.com/rajsthansafarservices',
-    facebook: 'https://facebook.com/rajsthansafarservices',
-    youtube: 'https://youtube.com/@rajsthansafarservices',
-    tripadvisor: 'https://tripadvisor.com',
+    instagram: 'https://www.instagram.com/jaipur.sightseeingtaxies07/',
   },
 
   // ---- STATS / COUNTERS ----

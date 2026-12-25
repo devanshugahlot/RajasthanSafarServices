@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { FaWhatsapp } from 'react-icons/fa';
 import { HiX } from 'react-icons/hi';
 import { siteConfig, buildWhatsAppUrl } from '../data/siteConfig';
+import { trackWhatsAppClick } from '../utils/analytics';
 import { useLanguage } from '../context/LanguageContext';
 
 const DISMISS_KEY = 'rss-chat-popup-dismissed';
@@ -133,6 +134,7 @@ export default function ChatPopup({ isOpen, onOpen, onClose, suppressAuto }) {
               href={buildWhatsAppUrl(t('chat.whatsappPrefill'))}
               target="_blank"
               rel="noreferrer"
+              onClick={() => trackWhatsAppClick('chat-popup')}
               className="mt-3.5 flex w-full items-center justify-center gap-2 rounded-full bg-[#0F6B4F] px-4 py-2.5 text-xs font-semibold text-white shadow transition hover:brightness-110"
             >
               <FaWhatsapp className="h-4 w-4 shrink-0" />

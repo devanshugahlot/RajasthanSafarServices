@@ -6,6 +6,7 @@ import { FaWhatsapp, FaPhoneAlt } from 'react-icons/fa';
 import Logo from './Logo';
 import LanguageSwitcher from './LanguageSwitcher';
 import { siteConfig, buildWhatsAppUrl } from '../data/siteConfig';
+import { trackCallClick, trackWhatsAppClick } from '../utils/analytics';
 import { useEnquiry } from '../context/EnquiryContext';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -18,11 +19,11 @@ export default function Header() {
 
   const navItems = [
     { label: t('nav.home'), to: '/' },
-    { label: t('nav.packages'), to: '/packages' },
-    { label: t('nav.destinations'), to: '/destinations' },
-    { label: t('nav.carRental'), to: '/car-rental' },
-    { label: t('nav.about'), to: '/about' },
-    { label: t('nav.contact'), to: '/contact' },
+    { label: t('nav.packages'), to: '/packages/' },
+    { label: t('nav.destinations'), to: '/destinations/' },
+    { label: t('nav.carRental'), to: '/car-rental/' },
+    { label: t('nav.about'), to: '/about/' },
+    { label: t('nav.contact'), to: '/contact/' },
   ];
 
   const isHome = pathname === '/';
@@ -99,6 +100,7 @@ export default function Header() {
           <div className="hidden items-center gap-2.5 lg:flex">
             <a
               href={siteConfig.phoneHref}
+              onClick={() => trackCallClick('header-desktop')}
               className="inline-flex items-center gap-2 rounded-full border border-gold/40 px-3.5 py-2 text-xs font-medium text-sandstone transition hover:border-gold hover:bg-gold/15"
             >
               <FaPhoneAlt className="h-3 w-3 text-gold-light" />
@@ -199,6 +201,7 @@ export default function Header() {
                 <div className="grid grid-cols-2 gap-2.5">
                   <a
                     href={siteConfig.phoneHref}
+                    onClick={() => trackCallClick('mobile-drawer')}
                     className="flex items-center justify-center gap-2 rounded-full border border-gold/40 py-2.5 text-xs font-semibold text-sandstone"
                   >
                     <FaPhoneAlt className="h-3.5 w-3.5 text-gold-light" />
@@ -208,6 +211,7 @@ export default function Header() {
                     href={buildWhatsAppUrl(t('whatsappMessages.default'))}
                     target="_blank"
                     rel="noreferrer"
+                    onClick={() => trackWhatsAppClick('mobile-drawer')}
                     className="flex items-center justify-center gap-2 rounded-full bg-[#25D366] py-2.5 text-xs font-semibold text-white"
                   >
                     <FaWhatsapp className="h-4 w-4" />

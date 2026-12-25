@@ -3,6 +3,9 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { FaCalendarAlt, FaClock, FaArrowRight } from 'react-icons/fa';
 import PageBanner from '../components/PageBanner';
+import SEOHead from '../components/SEOHead';
+import { staticPagesSeo } from '../data/seoData';
+import { toWebp } from '../utils/images';
 import destinationsData from '../data/destinations.json';
 import { useEnquiry } from '../context/EnquiryContext';
 import { useLanguage } from '../context/LanguageContext';
@@ -13,11 +16,16 @@ export default function Destinations() {
 
   return (
     <div className="bg-blockprint min-h-screen">
+      <SEOHead {...staticPagesSeo.destinations} />
       <PageBanner
         eyebrow={t('destinationsPage.eyebrow')}
         title={t('destinationsPage.title')}
         subtitle={t('destinationsPage.subtitle')}
         image="/images/mehrangarh-fort.jpg"
+        breadcrumbs={[
+          { name: t('nav.home'), path: '/' },
+          { name: t('nav.destinations'), path: '/destinations/' },
+        ]}
       />
 
       <section className="mx-auto max-w-[1440px] px-4 py-14 sm:px-6 sm:py-20 lg:px-10 3xl:max-w-[1680px]">
@@ -42,28 +50,36 @@ export default function Destinations() {
                 transition={{ duration: 0.55 }}
                 className="grid items-center gap-7 rounded-3xl border border-gold/30 bg-white p-4 shadow-card sm:p-6 lg:grid-cols-2 lg:gap-10 lg:p-8"
               >
-                <div
-                  className={`overflow-hidden border-2 border-gold/40 p-1.5 jharokha-clip ${
+                <Link
+                  to={`/destinations/${dest.id}/`}
+                  className={`block overflow-hidden border-2 border-gold/40 p-1.5 jharokha-clip ${
                     reverse ? 'lg:order-2' : ''
                   }`}
                 >
                   <div className="overflow-hidden aspect-[16/10] jharokha-clip bg-sandstone-warm">
-                    <img
-                      src={dest.image}
-                      alt={`${name} — ${nickname}`}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
-                    />
+                    <picture>
+                      <source srcSet={toWebp(dest.image)} type="image/webp" />
+                      <img
+                        src={dest.image}
+                        alt={`${name} — ${nickname} attractions in Rajasthan`}
+                        width={960}
+                        height={600}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
+                      />
+                    </picture>
                   </div>
-                </div>
+                </Link>
 
                 <div className={`space-y-4 ${reverse ? 'lg:order-1' : ''}`}>
                   <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-saffron-dark">
                     {nickname}
                   </p>
                   <h2 className="font-serif text-3xl font-bold text-maroon-deep sm:text-4xl">
-                    {name}
+                    <Link to={`/destinations/${dest.id}/`} className="transition hover:text-saffron-dark">
+                      {name}
+                    </Link>
                   </h2>
                   <p className="text-sm leading-relaxed text-sandstone-dark/80 sm:text-base">
                     {description}
@@ -103,7 +119,14 @@ export default function Destinations() {
                       {t('destinationsPage.planTrip')} {name} {tripSuffix}
                     </button>
                     <Link
-                      to={`/packages/${dest.relatedPackage}`}
+                      to={`/destinations/${dest.id}/`}
+                      className="inline-flex items-center gap-2 rounded-full border border-gold/50 px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-maroon-deep transition hover:border-saffron hover:text-saffron-dark"
+                    >
+                      {name} Travel Guide
+                      <FaArrowRight className="h-3 w-3" />
+                    </Link>
+                    <Link
+                      to={`/packages/${dest.relatedPackage}/`}
                       className="inline-flex items-center gap-2 rounded-full border border-maroon/35 px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-maroon-deep transition hover:bg-maroon hover:text-sandstone"
                     >
                       {t('destinationsPage.relatedPackage')}

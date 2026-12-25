@@ -1,31 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="Rajasthan Safar Services Icon">
   <defs>
     <linearGradient id="fi-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF" />
-      <stop offset="100%" stop-color="#FBF3E0" />
+      <stop offset="0%" stop-color="#5E1515" />
+      <stop offset="100%" stop-color="#3C0B0B" />
     </linearGradient>
     <linearGradient id="fi-gold" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#F6D365" />
+      <stop offset="0%" stop-color="#FFE082" />
       <stop offset="50%" stop-color="#C9A227" />
-      <stop offset="100%" stop-color="#8A6A12" />
-    </linearGradient>
-    <linearGradient id="fi-maroon" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#B3121B" />
-      <stop offset="100%" stop-color="#7A0A0F" />
+      <stop offset="100%" stop-color="#9B7412" />
     </linearGradient>
   </defs>
   <rect width="256" height="256" rx="48" fill="url(#fi-bg)" />
-  <rect x="7" y="7" width="242" height="242" rx="42" fill="none" stroke="url(#fi-gold)" stroke-width="4.5" />
-  <rect x="14" y="14" width="228" height="228" rx="36" fill="none" stroke="url(#fi-gold)" stroke-width="1.5" opacity="0.7" />
-  <path d="M2 14 C28 6 78 6 114 12 C152 18 172 44 168 78 C164 110 138 128 96 132 L144 182 C158 194 170 200 180 202 C164 212 136 210 112 194 L46 128 C34 116 28 110 28 106 C30 100 42 98 76 98 C114 98 134 86 134 66 C134 46 114 34 78 34 C46 34 26 36 16 26 C8 20 4 16 2 14 Z" transform="translate(52, 82) scale(0.84)" fill="url(#fi-maroon)" stroke="url(#fi-gold)" stroke-width="3.5" stroke-linejoin="round" />
-  <g transform="translate(68, 12) rotate(-6 64 42) scale(0.86)">
-    <path d="M16 90 L6 30 L42 56 L68 12 L94 56 L130 30 L120 90 Q68 102 16 90 Z" fill="url(#fi-gold)" stroke="#8A6A12" stroke-width="2.6" stroke-linejoin="round" />
-    <path d="M21 82 Q68 92 115 82 L113 90 Q68 100 23 90 Z" fill="#FFF2C2" opacity="0.72" />
-    <circle cx="6" cy="26" r="8" fill="url(#fi-gold)" stroke="#8A6A12" stroke-width="1.8" />
-    <circle cx="42" cy="50" r="5" fill="#F6D365" stroke="#8A6A12" stroke-width="1.4" />
-    <circle cx="68" cy="8" r="9" fill="url(#fi-gold)" stroke="#8A6A12" stroke-width="1.8" />
-    <circle cx="94" cy="50" r="5" fill="#F6D365" stroke="#8A6A12" stroke-width="1.4" />
-    <circle cx="130" cy="26" r="8" fill="url(#fi-gold)" stroke="#8A6A12" stroke-width="1.8" />
-    <circle cx="68" cy="70" r="6" fill="#B3121B" stroke="#F6D365" stroke-width="1.6" />
-  </g>
+  <rect x="8" y="8" width="240" height="240" rx="42" fill="none" stroke="url(#fi-gold)" stroke-width="8" />
+  <path d="M56 112 L42 62 L84 82 L128 34 L172 82 L214 62 L200 112 Z" fill="url(#fi-gold)" stroke="#6B4C08" stroke-width="4" stroke-linejoin="round" />
+  <circle cx="42" cy="58" r="9" fill="#FFE082" />
+  <circle cx="128" cy="30" r="11" fill="#FFE082" />
+  <circle cx="214" cy="58" r="9" fill="#FFE082" />
+  <circle cx="128" cy="92" r="8" fill="#B3121B" stroke="#FFE082" stroke-width="2" />
+  <circle cx="88" cy="95" r="5.5" fill="#B3121B" />
+  <circle cx="168" cy="95" r="5.5" fill="#B3121B" />
+  <path d="M40 124 C74 118 134 118 168 124 C200 130 212 150 206 174 C200 194 176 204 140 206 L198 228 C164 234 128 228 96 206 L64 184 C112 184 158 182 162 162 C164 148 142 142 104 142 C72 142 52 138 40 124 Z" fill="#FFFDF8" stroke="#D4B04A" stroke-width="3" stroke-linejoin="round" />
+  <path d="M48 184 C84 218 142 232 212 224 C156 236 92 226 48 184 Z" fill="url(#fi-gold)" />
 </svg>

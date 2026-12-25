@@ -12,7 +12,14 @@ import {
   FaEnvelope,
 } from 'react-icons/fa';
 import packagesData from '../data/packages.json';
+import destinationsData from '../data/destinations.json';
+import { packageSeoGuides } from '../data/seoCopy';
+import { getPackageSeo } from '../data/seoData';
 import { buildWhatsAppUrl, buildMailtoUrl, siteConfig } from '../data/siteConfig';
+import { trackEnquirySubmit } from '../utils/analytics';
+import { toWebp } from '../utils/images';
+import SEOHead from '../components/SEOHead';
+import Breadcrumbs from '../components/Breadcrumbs';
 import { JharokhaBottomBorder } from '../components/DecorativePatterns';
 import { useLanguage } from '../context/LanguageContext';
 import Price from '../components/Price';
@@ -55,6 +62,10 @@ export default function PackageDetail() {
   const cities = pkg.cities.map((c) => dict.citiesMap?.[c] || c);
 
   const gallery = pkg.gallery?.length ? pkg.gallery : [pkg.image];
+  const seoGuide = packageSeoGuides[pkg.slug] || {};
+  const matchedDestinations = destinationsData.filter((d) =>
+    pkg.cities.some((c) => c.toLowerCase() === d.name.toLowerCase())
+  );
 
   const handleSidebarEnquiry = (viaEmail = false) => {
     if (!form.name.trim() || form.phone.replace(/\D/g, '').length < 8) {
@@ -75,25 +86,42 @@ export default function PackageDetail() {
       .join('\n');
 
     if (viaEmail) {
+      trackEnquirySubmit(`package-${pkg.slug}`, 'email');
       window.location.href = buildMailtoUrl(`${siteConfig.brandName}: ${title}`, body);
     } else {
+      trackEnquirySubmit(`package-${pkg.slug}`, 'whatsapp');
       window.open(buildWhatsAppUrl(body), '_blank', 'noopener,noreferrer');
     }
   };
 
   return (
     <div className="bg-blockprint min-h-screen">
+      <SEOHead {...getPackageSeo(pkg)} />
       <section className="relative bg-maroon-deep pt-28 pb-14 text-sandstone sm:pt-32 sm:pb-16">
-        <img
-          src={pkg.image}
-          alt={title}
-          className="absolute inset-0 h-full w-full object-cover opacity-30"
-        />
+        <picture>
+          <source srcSet={toWebp(pkg.image)} type="image/webp" />
+          <img
+            src={pkg.image}
+            alt={`${title} hero banner`}
+            width={1600}
+            height={1067}
+            loading="eager"
+            className="absolute inset-0 h-full w-full object-cover opacity-30"
+          />
+        </picture>
         <div className="absolute inset-0 bg-gradient-to-b from-maroon-deep/90 via-maroon-deep/80 to-maroon-deep/95" />
         <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-10">
+          <Breadcrumbs
+            dark
+            items={[
+              { name: t('nav.home'), path: '/' },
+              { name: t('nav.packages'), path: '/packages/' },
+              { name: title, path: `/packages/${pkg.slug}/` },
+            ]}
+          />
           <Link
-            to="/packages"
-            className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-gold-light hover:text-white"
+            to="/packages/"
+            className="mt-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-gold-light hover:text-white"
           >
             <FaArrowLeft className="h-3 w-3" /> {t('packageDetail.backAll')}
           </Link>
@@ -119,11 +147,17 @@ export default function PackageDetail() {
         <div className="space-y-10">
           <div className="space-y-3">
             <div className="overflow-hidden rounded-3xl border-2 border-gold/35 bg-sandstone-warm shadow-card aspect-[16/10]">
-              <img
-                src={gallery[selectedImg]}
-                alt={`${title} ${selectedImg + 1}`}
-                className="h-full w-full object-cover"
-              />
+              <picture>
+                <source srcSet={toWebp(gallery[selectedImg])} type="image/webp" />
+                <img
+                  src={gallery[selectedImg]}
+                  alt={`${title} — scenic view ${selectedImg + 1} in Rajasthan`}
+                  width={1200}
+                  height={750}
+                  loading="eager"
+                  className="h-full w-full object-cover"
+                />
+              </picture>
             </div>
             {gallery.length > 1 && (
               <div className="grid grid-cols-4 gap-3">
@@ -132,13 +166,24 @@ export default function PackageDetail() {
                     key={img}
                     type="button"
                     onClick={() => setSelectedImg(i)}
+                    aria-label={`View gallery photo ${i + 1} of ${title}`}
                     className={`overflow-hidden rounded-xl border-2 aspect-[4/3] transition ${
                       i === selectedImg
                         ? 'border-saffron shadow-md'
                         : 'border-gold/25 opacity-75 hover:opacity-100'
                     }`}
                   >
-                    <img src={img} alt="" className="h-full w-full object-cover" />
+                    <picture>
+                      <source srcSet={toWebp(img)} type="image/webp" />
+                      <img
+                        src={img}
+                        alt={`${title} thumbnail ${i + 1}`}
+                        width={320}
+                        height={240}
+                        loading="lazy"
+                        className="h-full w-full object-cover"
+                      />
+                    </picture>
                   </button>
                 ))}
               </div>
@@ -150,6 +195,11 @@ export default function PackageDetail() {
             <p className="mt-3 text-sm leading-relaxed text-sandstone-dark/85 sm:text-base">
               {overview}
             </p>
+            {seoGuide.extendedCopy && (
+              <p className="mt-3 text-sm leading-relaxed text-sandstone-dark/85 sm:text-base">
+                {seoGuide.extendedCopy}
+              </p>
+            )}
             <h3 className="mt-6 font-serif text-lg font-bold text-maroon-deep">{t('packageDetail.highlights')}</h3>
             <ul className="mt-3 grid gap-2.5 sm:grid-cols-2">
               {highlights.map((h) => (
@@ -161,6 +211,46 @@ export default function PackageDetail() {
                 </li>
               ))}
             </ul>
+            {(seoGuide.whoFor || seoGuide.travelTips) && (
+              <div className="mt-6 grid gap-4 border-t border-sandstone-warm pt-5 sm:grid-cols-2">
+                {seoGuide.whoFor && (
+                  <div>
+                    <h3 className="font-serif text-sm font-bold uppercase tracking-wider text-maroon">
+                      Who This Tour Is For
+                    </h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-sandstone-dark/80 sm:text-sm">
+                      {seoGuide.whoFor}
+                    </p>
+                  </div>
+                )}
+                {seoGuide.travelTips && (
+                  <div>
+                    <h3 className="font-serif text-sm font-bold uppercase tracking-wider text-maroon">
+                      Helpful Travel Tips
+                    </h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-sandstone-dark/80 sm:text-sm">
+                      {seoGuide.travelTips}
+                    </p>
+                  </div>
+                )}
+              </div>
+            )}
+            {matchedDestinations.length > 0 && (
+              <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-sandstone-warm pt-4 text-xs">
+                <span className="font-semibold uppercase tracking-wider text-maroon">
+                  Explore Destinations:
+                </span>
+                {matchedDestinations.map((d) => (
+                  <Link
+                    key={d.id}
+                    to={`/destinations/${d.id}/`}
+                    className="rounded-full border border-gold/40 bg-sandstone px-3 py-1 font-medium text-maroon-deep transition hover:border-saffron hover:text-saffron-dark"
+                  >
+                    {dict.citiesMap?.[d.name] || d.name}
+                  </Link>
+                ))}
+              </div>
+            )}
           </div>
 
           <div>

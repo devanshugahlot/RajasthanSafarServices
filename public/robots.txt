@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rajsthansafarservices.com/sitemap.xml
+Sitemap: https://rajasthansafarservices.in/sitemap.xml

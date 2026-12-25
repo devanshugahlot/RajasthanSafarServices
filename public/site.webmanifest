@@ -1,0 +1,27 @@
+{
+  "name": "Rajasthan Safar Services",
+  "short_name": "Rajasthan Safar",
+  "description": "Rajasthan tour packages, desert safaris, wildlife tours, and private AC car rental with driver.",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#7A0A0F",
+  "background_color": "#F7ECDD",
+  "icons": [
+    {
+      "src": "/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

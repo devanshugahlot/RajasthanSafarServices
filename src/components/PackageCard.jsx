@@ -5,6 +5,7 @@ import { FaClock, FaMapMarkerAlt, FaArrowRight } from 'react-icons/fa';
 import { useEnquiry } from '../context/EnquiryContext';
 import { useLanguage } from '../context/LanguageContext';
 import { siteConfig } from '../data/siteConfig';
+import { toWebp } from '../utils/images';
 import Price from './Price';
 
 export default function PackageCard({ pkg, index = 0 }) {
@@ -27,17 +28,22 @@ export default function PackageCard({ pkg, index = 0 }) {
     >
       {/* Image (clickable to open package details) */}
       <Link
-        to={`/packages/${pkg.slug}`}
+        to={`/packages/${pkg.slug}/`}
         aria-label={`${title} — ${t('packageCard.viewDetails')}`}
         className="relative block aspect-[16/10] overflow-hidden bg-sandstone-warm focus:outline-none"
       >
-        <img
-          src={pkg.image}
-          alt={title}
-          loading="lazy"
-          decoding="async"
-          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
-        />
+        <picture>
+          <source srcSet={toWebp(pkg.image)} type="image/webp" />
+          <img
+            src={pkg.image}
+            alt={`${title} — ${cities.join(', ')} Rajasthan tour package`}
+            width={800}
+            height={500}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+          />
+        </picture>
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-maroon-deep/70 via-transparent to-transparent" />
 
         <span className="absolute left-3.5 top-3.5 rounded-full border border-gold/50 bg-maroon-deep/80 px-3 py-1 text-[10px] font-semibold uppercase tracking-widest text-gold-light backdrop-blur-sm">
@@ -53,7 +59,7 @@ export default function PackageCard({ pkg, index = 0 }) {
       {/* Content */}
       <div className="flex flex-1 flex-col p-5">
         <h3 className="font-serif text-lg font-bold leading-snug text-maroon-deep transition group-hover:text-saffron-dark sm:text-[1.18rem]">
-          <Link to={`/packages/${pkg.slug}`}>{title}</Link>
+          <Link to={`/packages/${pkg.slug}/`}>{title}</Link>
         </h3>
 
         <p className="mt-2 flex items-start gap-1.5 text-xs font-medium text-peacock">
@@ -97,7 +103,7 @@ export default function PackageCard({ pkg, index = 0 }) {
 
           <div className="grid grid-cols-2 gap-2">
             <Link
-              to={`/packages/${pkg.slug}`}
+              to={`/packages/${pkg.slug}/`}
               className="inline-flex items-center justify-center gap-1.5 rounded-full border border-maroon/35 px-2.5 py-2.5 text-center text-[10px] font-semibold uppercase tracking-wider text-maroon-deep transition hover:border-maroon hover:bg-maroon hover:text-sandstone sm:text-[11px]"
             >
               <span>{t('packageCard.viewDetails')}</span>

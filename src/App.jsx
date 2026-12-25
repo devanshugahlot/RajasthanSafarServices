@@ -7,14 +7,17 @@ import FloatingActions from './components/FloatingActions';
 import EnquiryModal from './components/EnquiryModal';
 import { EnquiryProvider } from './context/EnquiryContext';
 import { LanguageProvider } from './context/LanguageContext';
+import { initAnalytics } from './utils/analytics';
 
 const Home = lazy(() => import('./pages/Home'));
 const Packages = lazy(() => import('./pages/Packages'));
 const PackageDetail = lazy(() => import('./pages/PackageDetail'));
 const Destinations = lazy(() => import('./pages/Destinations'));
+const DestinationDetail = lazy(() => import('./pages/DestinationDetail'));
 const CarRental = lazy(() => import('./pages/CarRental'));
 const About = lazy(() => import('./pages/About'));
 const Contact = lazy(() => import('./pages/Contact'));
+const NotFound = lazy(() => import('./pages/NotFound'));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -54,10 +57,11 @@ function AnimatedRoutes() {
             <Route path="/packages" element={<Packages />} />
             <Route path="/packages/:slug" element={<PackageDetail />} />
             <Route path="/destinations" element={<Destinations />} />
+            <Route path="/destinations/:slug" element={<DestinationDetail />} />
             <Route path="/car-rental" element={<CarRental />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
-            <Route path="*" element={<Home />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
       </motion.main>
@@ -66,6 +70,10 @@ function AnimatedRoutes() {
 }
 
 export default function App() {
+  useEffect(() => {
+    initAnalytics();
+  }, []);
+
   return (
     <MotionConfig reducedMotion="user">
       <LanguageProvider>

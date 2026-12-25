@@ -5,9 +5,13 @@ import {
   FaEnvelope,
   FaMapMarkerAlt,
   FaClock,
+  FaInstagram,
 } from 'react-icons/fa';
 import PageBanner from '../components/PageBanner';
+import SEOHead from '../components/SEOHead';
+import { staticPagesSeo } from '../data/seoData';
 import { siteConfig, buildWhatsAppUrl, buildMailtoUrl } from '../data/siteConfig';
+import { trackCallClick, trackWhatsAppClick, trackEnquirySubmit } from '../utils/analytics';
 import { useLanguage } from '../context/LanguageContext';
 
 export default function Contact() {
@@ -60,11 +64,16 @@ export default function Contact() {
 
   return (
     <div className="bg-blockprint min-h-screen">
+      <SEOHead {...staticPagesSeo.contact} />
       <PageBanner
         eyebrow={t('contact.eyebrow')}
         title={t('contact.title')}
         subtitle={t('contact.subtitle')}
         image="/images/pushkar-lake.jpg"
+        breadcrumbs={[
+          { name: t('nav.home'), path: '/' },
+          { name: t('nav.contact'), path: '/contact/' },
+        ]}
       />
 
       <section className="mx-auto max-w-[1320px] px-4 py-14 sm:px-6 sm:py-20 lg:px-10">
@@ -94,7 +103,11 @@ export default function Contact() {
                     <p className="text-xs font-semibold uppercase tracking-wider text-maroon">
                       {t('contact.phoneLabel')}
                     </p>
-                    <a href={siteConfig.phoneHref} className="mt-0.5 block font-medium hover:text-saffron-dark">
+                    <a
+                      href={siteConfig.phoneHref}
+                      onClick={() => trackCallClick('contact-page')}
+                      className="mt-0.5 block font-medium hover:text-saffron-dark"
+                    >
                       {siteConfig.phoneDisplay}
                     </a>
                   </div>
@@ -111,6 +124,7 @@ export default function Contact() {
                       href={buildWhatsAppUrl(t('whatsappMessages.default'))}
                       target="_blank"
                       rel="noreferrer"
+                      onClick={() => trackWhatsAppClick('contact-page')}
                       className="mt-0.5 block font-medium text-green-700 hover:underline"
                     >
                       {t('contact.whatsappCta')}
@@ -141,6 +155,26 @@ export default function Contact() {
                     <p className="mt-0.5">{t('contact.hoursValue')}</p>
                   </div>
                 </li>
+                {siteConfig.social?.instagram && (
+                  <li className="flex items-start gap-3.5">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-saffron/15 text-saffron-dark">
+                      <FaInstagram className="h-4 w-4" />
+                    </span>
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-wider text-maroon">
+                        Instagram
+                      </p>
+                      <a
+                        href={siteConfig.social.instagram}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="mt-0.5 block font-medium break-all hover:text-saffron-dark"
+                      >
+                        @jaipur.sightseeingtaxies07
+                      </a>
+                    </div>
+                  </li>
+                )}
               </ul>
             </div>
 
@@ -167,6 +201,7 @@ export default function Contact() {
               onSubmit={(e) => {
                 e.preventDefault();
                 if (!validate()) return;
+                trackEnquirySubmit('contact-page', 'whatsapp');
                 window.open(buildWhatsAppUrl(buildText()), '_blank', 'noopener,noreferrer');
               }}
               className="mt-6 space-y-4"
@@ -290,6 +325,7 @@ export default function Contact() {
                   type="button"
                   onClick={() => {
                     if (!validate()) return;
+                    trackEnquirySubmit('contact-page', 'email');
                     window.location.href = buildMailtoUrl(
                       `${siteConfig.brandName} — ${dict.citiesMap?.[form.destination] || form.destination}`,
                       buildText()

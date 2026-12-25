@@ -3,6 +3,9 @@ import { motion } from 'framer-motion';
 import { FaHeart, FaShieldAlt, FaMapMarkedAlt, FaHandshake } from 'react-icons/fa';
 import PageBanner from '../components/PageBanner';
 import AnimatedCounter from '../components/AnimatedCounter';
+import SEOHead from '../components/SEOHead';
+import { staticPagesSeo } from '../data/seoData';
+import { toWebp } from '../utils/images';
 import { SectionHeading } from '../components/DecorativePatterns';
 import { siteConfig } from '../data/siteConfig';
 import { useEnquiry } from '../context/EnquiryContext';
@@ -18,11 +21,16 @@ export default function About() {
 
   return (
     <div className="bg-blockprint min-h-screen">
+      <SEOHead {...staticPagesSeo.about} />
       <PageBanner
         eyebrow={t('about.eyebrow')}
         title={`${t('about.titlePrefix')} ${siteConfig.brandName}`}
         subtitle={t('about.subtitle')}
         image="/images/city-palace-udaipur.jpg"
+        breadcrumbs={[
+          { name: t('nav.home'), path: '/' },
+          { name: t('nav.about'), path: '/about/' },
+        ]}
       />
 
       <section className="mx-auto max-w-[1320px] px-4 py-14 sm:px-6 sm:py-20 lg:px-10">
@@ -34,11 +42,17 @@ export default function About() {
             transition={{ duration: 0.6 }}
             className="overflow-hidden border-2 border-gold/45 bg-white p-2 shadow-royal jharokha-clip"
           >
-            <img
-              src="/images/rajasthani-folk-dance.jpg"
-              alt={t('founder.alt')}
-              className="aspect-[4/3] w-full object-cover jharokha-clip"
-            />
+            <picture>
+              <source srcSet={toWebp('/images/rajasthani-folk-dance.jpg')} type="image/webp" />
+              <img
+                src="/images/rajasthani-folk-dance.jpg"
+                alt="Traditional Rajasthani folk dance cultural evening in Jaisalmer"
+                width={960}
+                height={720}
+                loading="lazy"
+                className="aspect-[4/3] w-full object-cover jharokha-clip"
+              />
+            </picture>
           </motion.div>
 
           <motion.div

@@ -31,11 +31,7 @@
     "role": "Founder & Tour Operator",
     "bio": "Born and raised in Rajasthan, I started Rajasthan Safar Services out of a genuine love for sharing the warmth, heritage and hidden beauty of my homeland. I personally review every itinerary for comfort, safety and cultural depth so every guest travels like family—not just a tourist.",
     "alt": "Ankush Kumar, Founder of Rajasthan Safar Services",
-    "stats": [
-      { "value": "XX+", "label": "Years Experience" },
-      { "value": "XX+", "label": "Happy Travellers" },
-      { "value": "XX+", "label": "Tours Completed" }
-    ]
+    "stats": []
   },
   "hero": {
     "planMyTrip": "Plan My Trip",

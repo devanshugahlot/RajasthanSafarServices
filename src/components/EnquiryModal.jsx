@@ -5,6 +5,7 @@ import { FaWhatsapp, FaEnvelope, FaCheckCircle } from 'react-icons/fa';
 import { useEnquiry } from '../context/EnquiryContext';
 import { useLanguage } from '../context/LanguageContext';
 import { buildWhatsAppUrl, buildMailtoUrl, siteConfig } from '../data/siteConfig';
+import { trackEnquirySubmit } from '../utils/analytics';
 
 export default function EnquiryModal() {
   const { isOpen, prefill, closeEnquiry } = useEnquiry();
@@ -77,12 +78,14 @@ export default function EnquiryModal() {
   const handleWhatsAppSubmit = (e) => {
     e.preventDefault();
     if (!validate()) return;
+    trackEnquirySubmit('modal', 'whatsapp');
     window.open(buildWhatsAppUrl(buildMessageText()), '_blank', 'noopener,noreferrer');
     setSubmitted(true);
   };
 
   const handleEmailFallback = () => {
     if (!validate()) return;
+    trackEnquirySubmit('modal', 'email');
     window.location.href = buildMailtoUrl(
       `${siteConfig.brandName} — ${form.destination}`,
       buildMessageText()
