@@ -35,16 +35,8 @@ Last Updated: December 2026
 - **Sitemap & Robots:**
   - Auto-generated on build at `dist/sitemap.xml` (22 unique URLs, `<lastmod>`, trailing slashes) and `dist/robots.txt` pointing to `https://rajasthansafarservices.in/sitemap.xml`.
 - **Domain Redirects & Security Headers (`vercel.json`):**
-  - `trailingSlash: true`, 301 redirect from `www.rajasthansafarservices.in` to `https://rajasthansafarservices.in` (leaves `rajasthansafarservices.vercel.app` unaffected).
-  - **Note:** The redirect from `rajasthansafarservices.vercel.app` → `https://rajasthansafarservices.in` is temporarily **removed** so the site remains fully usable on Vercel before the custom `.in` DNS is connected. Once `rajasthansafarservices.in` loads cleanly in your browser, add this rule back inside `vercel.json` `"redirects"`:
-    ```json
-    {
-      "source": "/:path*",
-      "has": [{ "type": "host", "value": "rajasthansafarservices.vercel.app" }],
-      "destination": "https://rajasthansafarservices.in/:path*",
-      "permanent": true
-    }
-    ```
+  - **Custom domain connected:** `https://rajasthansafarservices.in` is live and working on Vercel.
+  - `trailingSlash: true`, permanent 301 redirects active from both `www.rajasthansafarservices.in` and `rajasthansafarservices.vercel.app` to `https://rajasthansafarservices.in/:path*`.
   - Security headers (`HSTS`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options`) + immutable caching for `/assets` and `/images`.
 - **Core Web Vitals & Performance:**
   - Converted 18 large JPG photos to optimized WebP (**8.52 MB saved / 77% smaller!**) with `<picture>` fallback and explicit `width`/`height` attributes.
