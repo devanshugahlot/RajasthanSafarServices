@@ -43,7 +43,7 @@ Last Updated: December 2026
   - Preloaded first hero slide (`hawa-mahal.webp`) with `fetchpriority="high"`; remaining hero slides prefetch lazily after first paint.
   - Fonts loaded with `display=swap`; Devanagari fonts load lazily only when Hindi is selected.
 - **Contact Phone / WhatsApp Check:**
-  - Confirmed everywhere reads from `src/data/siteConfig.js`: `+91 63753 09230`, `tel:+916375309230`, `916375309230`, schema `telephone: "+91-63753-09230"`.
+  - Confirmed everywhere reads from `src/data/siteConfig.js`: `+91 86196 01481`, `tel:+918619601481`, `918619601481`, schema `telephone: "+91-86196-01481"`.
 - **Analytics & Verification Hooks:**
   - Ready fields in `src/data/siteConfig.js`: `googleSiteVerification`, `bingSiteVerification`, `gaMeasurementId`.
   - Lazy GA4 loader + `whatsapp_click`, `call_click`, `enquiry_submit` events in `src/utils/analytics.js`.
@@ -81,7 +81,7 @@ Last Updated: December 2026
 3. **Bing Webmaster Tools:**
    - [bing.com/webmasters](https://www.bing.com/webmasters) par bhi Google Search Console se import ya DNS verify karke same sitemap submit karein.
 4. **Google Business Profile (Maps Listing):**
-   - Business Profile banayein & verify karein (Category: **Travel agency** / **Tour operator**). Exact wahi Name, Address aur Phone (`+91 63753 09230`) rakhein jo website par hai.
+   - Business Profile banayein & verify karein (Category: **Travel agency** / **Tour operator**). Exact wahi Name, Address aur Phone (`+91 86196 01481`) rakhein jo website par hai.
 5. **Same NAP Everywhere:**
    - Website, Google Business Profile, Facebook, Instagram, YouTube, WhatsApp Business, Justdial aur TripAdvisor par bilkul identical **Name, Address, aur Phone** use karein.
 6. **Real Backlinks & Customer Reviews:**

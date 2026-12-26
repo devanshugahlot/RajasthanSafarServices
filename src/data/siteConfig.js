@@ -69,12 +69,12 @@ export const siteConfig = {
   },
 
   // ---- CONTACT DETAILS ----
-  phone: '+91 63753 09230',
-  phoneLink: 'tel:+916375309230',
-  phoneDisplay: '+91 63753 09230',
-  phoneHref: 'tel:+916375309230',
-  phoneSchema: '+91-63753-09230',
-  whatsappNumber: '916375309230', // Country code + number, digits only
+  phone: '+91 86196 01481',
+  phoneLink: 'tel:+918619601481',
+  phoneDisplay: '+91 86196 01481',
+  phoneHref: 'tel:+918619601481',
+  phoneSchema: '+91-86196-01481',
+  whatsappNumber: '918619601481', // Country code + number, digits only
   whatsappDefaultMessage:
     'Namaste Rajasthan Safar Services! I would like to plan a Rajasthan trip. Please share details and a personalised quote.',
   email: 'rajsthansafarservices@gmail.com',

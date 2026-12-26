@@ -273,8 +273,7 @@ export const staticPagesSeo = {
   contact: {
     path: '/contact/',
     title: 'Contact Us | Rajasthan Safar Services',
-    description:
-      'Call +91 63753 09230 or WhatsApp Rajasthan Safar Services to plan custom Rajasthan tour packages or book a private AC car with driver today.',
+    description: `Call ${siteConfig.phoneDisplay} or WhatsApp Rajasthan Safar Services to plan custom Rajasthan tour packages or book a private AC car with driver today.`,
     ogImage: '/images/og-default.jpg',
     ogType: 'website',
     robots: 'index, follow, max-image-preview:large',
